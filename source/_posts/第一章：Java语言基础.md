@@ -25,11 +25,16 @@ categories:
 | `long` | 8 | -2^63 ~ 2^63-1 | 0L |
 | `float` | 4 | IEEE 754 单精度 | 0.0f |
 | `double` | 8 | IEEE 754 双精度 | 0.0d |
-| `char` | 2 | 0 ~ 65535 (Unicode) | '' |
-| `boolean` | 1/4 | true / false | false |
+| `char` | 2 | 0 ~ 65535（UTF-16 代码单元） | `'\u0000'` |
+| `boolean` | 1（字段/数组）/ 4（栈槽） | true / false | false |
+
+> **说明：`char` 与 Unicode 增补字符**
+> Java 中的 `char` 本质上是单个 **UTF-16 代码单元**（`\u0000` ~ `\uffff`），只能直接表示基本多文种平面（BMP）字符；超出 `U+FFFF` 的增补字符（如常见 Emoji、部分生僻汉字）需要用两个 `char` 组成**代理对（Surrogate Pair）**表示，因此按真实字符计数或遍历时应使用 `String.codePointCount()` / `codePoints()`。
 
 > **面试考点：boolean 占几个字节？**
-> JVM 规范规定 boolean 数组中每个元素占 1 字节；对于非数组的单个 boolean，JVM 规范未做严格限定，但 HotSpot 实现中通常以 int 方式（4 字节）存储。实际大小取决于 JVM 实现。
+> 1. **字节码与局部变量槽位**：JVM 规范没有为 `boolean` 提供专门的运算指令，编译后在局部变量表与操作数栈中按 `int`（**4 字节槽位**）处理（`true` 为 `1`，`false` 为 `0`）。
+> 2. **堆内存中的对象实例字段**：在 HotSpot JVM 中，类的单个 `boolean` 实例字段仅占 **1 字节**（不含对象字段对齐填充）。
+> 3. **数组**：`boolean[]` 数组中每个元素占 **1 字节**（通过 `baload`/`bastore` 字节指令访问）。
 
 ### 1.1.2 包装类与自动装箱拆箱
 
@@ -55,7 +60,7 @@ System.out.println(m == n);  // false（超出缓存池，创建了新对象）
 System.out.println(m.equals(n)); // true（比较值）
 ```
 
-`Integer.valueOf()` 源码中维护了一个缓存数组 `IntegerCache`，范围默认为 -128~127。这个范围可以通过 `-XX:AutoBoxCacheMax` JVM 参数调整。
+`Integer.valueOf()` 源码中维护了一个缓存数组 `IntegerCache`，范围默认为 `-128 ~ 127`。可以通过 `-XX:AutoBoxCacheMax=<N>` JVM 参数调整缓存**上限**（注意：**仅调整上限**，下限 `-128` 固定且上限不能低于 `127`，而且该参数**仅对 `Integer` 生效**，不影响 `Byte`/`Short`/`Long`/`Character`）。
 
 ### 1.1.3 基本类型转换
 
@@ -101,11 +106,63 @@ System.out.println(a >> 1);   // -4
 System.out.println(a >>> 1);  // 2147483644（很大的正数）
 ```
 
-### 1.2.2 switch 语句
+### 1.2.2 基础流程控制
 
 ```java
-// switch 支持的类型：byte, short, int, char, String（JDK 7+）, Enum
-// 注意：case 后必须是常量表达式，不能是变量
+// 1. 条件分支：if / else if / else
+int score = 85;
+if (score >= 90) {
+    System.out.println("优秀");
+} else if (score >= 60) {
+    System.out.println("及格");
+} else {
+    System.out.println("不及格");
+}
+
+// 2. 标准 for 循环
+for (int i = 0; i < 5; i++) {
+    System.out.println(i);
+}
+
+// 3. 增强 for-each 循环（JDK 5+，底层对数组是索引遍历，对集合是 Iterator 遍历）
+List<String> names = List.of("Alice", "Bob", "Charlie");
+for (String name : names) {
+    System.out.println(name);
+}
+// 注意：在 for-each 中不能直接增删集合元素，否则会触发 ConcurrentModificationException
+
+// 4. while 与 do-while（do-while 至少执行一次）
+int count = 3;
+while (count > 0) {
+    count--;
+}
+do {
+    count++;
+} while (count < 1);
+
+// 5. break / continue 与标签跳转（用于跳出或继续指定的外层嵌套循环）
+outer:
+for (int row = 0; row < 3; row++) {
+    for (int col = 0; col < 3; col++) {
+        if (col == 1) {
+            continue;        // 跳过当前内层迭代
+        }
+        if (row == 2 && col == 2) {
+            break outer;     // 直接跳出外层 outer 循环
+        }
+    }
+}
+```
+
+### 1.2.3 switch 语句与表达式
+
+```java
+// 传统 switch 支持的类型：
+// 1) 基本类型：byte, short, int, char
+// 2) 对应包装类：Byte, Short, Integer, Character（自动拆箱，注意 null 会抛 NPE）
+// 3) Enum（JDK 5+）、String（JDK 7+）
+// 注意：传统 case 后必须是编译期常量表达式，不能是变量
+String day = "MONDAY";
 switch (day) {
     case "MONDAY":
         System.out.println("周一");
@@ -125,6 +182,19 @@ String result = switch (day) {
         // 可以写多行代码
         yield "未知";
     }
+};
+```
+
+**JDK 21（JEP 441）`switch` 模式匹配**：突破传统类型限制，支持**任意引用类型**，可直接匹配 `null`、类型模式、Record 模式、密封类（Sealed Classes）及 `when` 守卫条件：
+
+```java
+Object obj = "hello";
+String formatted = switch (obj) {
+    case null -> "空值";
+    case Integer i when i > 0 -> "正整数: " + i;
+    case Integer i -> "非正整数: " + i;
+    case String s -> "字符串: " + s;
+    default -> "其他类型: " + obj;
 };
 ```
 
@@ -160,9 +230,11 @@ public final class String {
 }
 ```
 
-- String 被 `final` 修饰，不可继承
-- 内部 `byte[]` 数组被 `final` 修饰，引用不可变
-- 不可变带来：线程安全、可缓存（字符串常量池）、hashCode 不变
+- `String` 类被 `final` 修饰，不可被继承（防止子类重写方法破坏不可变契约）
+- 内部存储数组为 `private final byte[] value`（JDK 9+ 紧凑字符串；JDK 8 及以前为 `private final char[]`），数组引用不可重新赋值
+- 未对外暴露任何修改 `value` 数组元素的方法，所有变更操作（`substring`、`replace`、`concat` 等）均返回新 `String` 对象
+- 接收外部数组构造（如 `new String(char[])`）以及对外返回数组（如 `toCharArray()`、`getBytes()`）时均执行**防御性拷贝**，防止外部持有内部数组引用并篡改数据
+- 不可变带来：安全性、线程安全、可缓存（字符串常量池）、`hashCode` 缓存不变
 
 **字符串常量池：**
 
@@ -189,15 +261,19 @@ System.out.println(s3.intern() == s1); // true
 | 场景 | 少量操作 | 单线程拼接 | 多线程拼接 |
 
 ```java
-// 字符串拼接的本质
-String s = "a" + "b" + "c";
-// 编译器优化为 String s = "abc";
+// 1. 常量字符串拼接：编译期折叠为字面量 "abc"
+String literal = "a" + "b" + "c";
 
-String s = "";
+// 2. 循环内使用 += 拼接（反例）
+// JDK 8 及以前：编译为每次循环创建 StringBuilder + toString()
+// JDK 9+ (JEP 280)：改为 invokedynamic + StringConcatFactory 动态生成拼接逻辑
+// 但无论哪个版本，循环内 += 每次都会分配新 String 并拷贝已有字符，总时间复杂度仍为 O(n^2)！
+String str = "";
 for (int i = 0; i < 10000; i++) {
-    s += i;  // 每次 += 都会创建新的 StringBuilder + toString()
+    str += i;
 }
-// 应该改为：
+
+// 3. 正确做法：循环外显式使用 StringBuilder，时间复杂度 O(n)
 StringBuilder sb = new StringBuilder();
 for (int i = 0; i < 10000; i++) {
     sb.append(i);
@@ -387,7 +463,7 @@ public int hashCode() {
 
 ---
 
-## 1.6 抽象类与接口
+## 1.6 抽象类与接口的设计原则
 
 ### 1.6.1 抽象类
 
@@ -441,10 +517,10 @@ public interface Drawable {
 |------|--------|------|
 | 继承 | 单继承 | 多实现 |
 | 构造方法 | 有 | 无 |
-| 成员变量 | 可以有普通变量 | 只能有常量 |
-| 方法 | 可以有普通方法 | 默认 public abstract |
+| 成员变量 | 可以有普通成员变量 | 只能有常量（默认 `public static final`） |
+| 方法 | 可以有普通方法、抽象方法、静态方法 | 抽象方法（默认 `public abstract`）；JDK 8+ 支持 `default` 和 `static` 方法；JDK 9+ 支持 `private` 方法 |
 | 设计目的 | 代码复用（is-a） | 行为契约（can-do） |
-| 访问修饰符 | 任意 | 默认 public |
+| 访问修饰符 | 任意（`public` / `protected` / 默认 / `private`） | 常量与抽象/`default`/`static` 方法默认 `public`；JDK 9+ 允许 `private`（含 `private static`）方法 |
 
 > **面试考点：什么时候用抽象类，什么时候用接口？**
 > 当多个子类有共同的状态和行为时用抽象类（is-a 关系，如 Dog is Animal）；当需要定义一组行为规范、支持多继承时用接口（can-do 关系，如 Dog can Swim）。Java 8 以后接口能力增强，但本质区别不变：抽象类是模板，接口是契约。
@@ -504,7 +580,9 @@ Outer.StaticInner si = new Outer.StaticInner();
 - 匿名内部类不能定义构造方法
 
 > **面试考点：内部类为什么能访问外部类的私有成员？**
-> 编译器会生成一个合成方法（access method），通过这个方法间接访问私有成员。成员内部类编译后会生成 `Outer$Inner.class`，并持有一个 `this$0` 引用指向外部类实例。
+> - **JDK 11 之前**：编译器会在外部类中生成包级私有的合成方法（如 `access$000`），内部类通过调用该合成方法间接访问外部类私有成员。
+> - **JDK 11+（JEP 181: Nest-Based Access Control）**：引入基于巢（Nest）的访问控制机制，编译器**不再生成 `access$xxx` 合成方法**，而是在字节码中添加 `NestHost`（内部类指向外部类）与 `NestMembers`（外部类声明所有巢成员）属性，JVM 允许同巢类直接访问彼此的 `private` 成员。
+> - 此外，非静态内部类（如成员内部类）编译后生成 `Outer$Inner.class`，并隐式持有一个 `this$0` 引用指向外部类实例。
 
 ---
 
@@ -531,8 +609,10 @@ public enum Season {
 }
 ```
 
-枚举的本质是一个 `final class`，继承自 `java.lang.Enum`：
-- 每个枚举值是一个 `public static final` 的实例
+枚举的本质是继承自 `java.lang.Enum` 的特殊类：
+- **不含常量特定类体时**：编译为 `final class`，不可被继承
+- **包含抽象方法或常量级方法重写时**：编译为 `abstract class`，每个枚举常量由其对应的匿名子类实例化
+- 每个枚举值是一个 `public static final` 的实例，构造方法隐式为 `private`
 - 天然单例、线程安全
 - 可以有构造方法、字段、方法
 - 可以实现接口，但不能继承其他类
@@ -607,7 +687,7 @@ Java 只有值传递。基本类型传递值的副本，修改不影响原值；
 
 ### 6. 抽象类和接口的区别？
 
-抽象类单继承，可以有构造方法、普通方法和成员变量，适合代码复用（is-a）；接口多实现，只能有常量和抽象方法（JDK 8+ 支持默认方法），适合定义行为契约（can-do）。设计时优先考虑接口，需要共享状态或代码时用抽象类。
+抽象类单继承，可以有构造方法、普通方法和实例成员变量，访问修饰符任意，适合代码复用（is-a）；接口多实现，没有构造方法和实例字段，只能有常量和抽象方法，但在 JDK 8+ 支持 `default` 和 `static` 方法，JDK 9+ 支持 `private` 方法（不再全是 `public`），适合定义行为契约（can-do）。设计时优先考虑接口，需要共享状态或代码模板时用抽象类。
 
 ### 7. 什么是多态？底层怎么实现的？
 
@@ -615,12 +695,16 @@ Java 只有值传递。基本类型传递值的副本，修改不影响原值；
 
 ### 8. 枚举的本质是什么？
 
-枚举是 `final class` 继承自 `java.lang.Enum`，每个枚举值是 `public static final` 的实例。天然单例、线程安全、可序列化。枚举可以有构造方法、字段和方法，但构造方法必须是 private 的。枚举实现单例是最推荐的方式。
+枚举编译后继承自 `java.lang.Enum`：不含常量特定类体时为 `final class`；包含抽象方法或常量级方法重写时为 `abstract class`（各枚举常量为其匿名子类实例）。每个枚举值是 `public static final` 的实例，构造方法必须为 `private`。天然单例、线程安全、反序列化保持单例，是实现单例最推荐的方式。
 
 ### 9. Integer 缓存池的范围？怎么调整？
 
-`Integer.valueOf()` 对 -128~127 范围内的值使用缓存（`IntegerCache`），超出范围创建新对象。可通过 JVM 参数 `-XX:AutoBoxCacheMax=N` 调整上限。`new Integer()` 不使用缓存，总是创建新对象，所以比较时应使用 `equals()` 而非 `==`。
+`Integer.valueOf()` 对 `-128 ~ 127` 范围内的值使用缓存（`IntegerCache`），超出范围创建新对象。可通过 JVM 参数 `-XX:AutoBoxCacheMax=<N>` **仅调整上限**（下限 `-128` 固定且上限不能低于 `127`，且仅对 `Integer` 生效）。`new Integer(int)` 绕过缓存总是创建新对象，该构造方法自 **JDK 9 起已废弃（Deprecated）**、**JDK 16 起标记为 `forRemoval = true`**，应使用 `Integer.valueOf()` 或自动装箱，比较值时统一使用 `equals()` 而非 `==`。
 
 ### 10. 内部类有哪些？静态内部类和非静态内部类的区别？
 
 四种内部类：成员内部类、静态内部类、局部内部类、匿名内部类。非静态内部类隐式持有外部类引用，可以访问外部类所有成员（包括 private），但可能导致内存泄漏；静态内部类不持有外部类引用，只能访问外部类的静态成员，推荐优先使用静态内部类。
+
+---
+
+**系列导航**：📖 返回总纲：{% post_link 'Java开发工程师学习进阶大纲' 'Java 进阶学习大纲' %} ｜ ➡️ 下一篇：{% post_link '第二章：异常处理' %}
