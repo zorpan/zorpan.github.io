@@ -28,7 +28,7 @@
 <meta property="og:description" content="本文是「Java 进阶之路」系列的一部分，聚焦实战与面试。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-06-22T02:00:00.000Z">
-<meta property="article:modified_time" content="2026-06-28T14:18:05.468Z">
+<meta property="article:modified_time" content="2026-12-29T08:31:56.853Z">
 <meta property="article:author" content="zorpan">
 <meta property="article:tag" content="DDD">
 <meta property="article:tag" content="架构设计">
@@ -132,7 +132,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#29-1-%E6%9E%B6%E6%9E%84%E9%A3%8E%E6%A0%BC"><span class="nav-number">1.</span> <span class="nav-text">29.1 架构风格</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#29-2-%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E8%AE%BA"><span class="nav-number">2.</span> <span class="nav-text">29.2 架构设计方法论</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#29-3-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E5%8E%9F%E5%88%99"><span class="nav-number">3.</span> <span class="nav-text">29.3 技术选型原则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#29-4-%E6%8A%80%E6%9C%AF%E5%80%BA%E5%8A%A1%E7%AE%A1%E7%90%86"><span class="nav-number">4.</span> <span class="nav-text">29.4 技术债务管理</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%A2%E8%AF%95%E7%B2%BE%E9%80%89"><span class="nav-number">5.</span> <span class="nav-text">面试精选</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%80%8E%E4%B9%88%E5%81%9A%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%EF%BC%9F"><span class="nav-number">5.1.</span> <span class="nav-text">1. 怎么做架构设计？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%80%8E%E4%B9%88%E5%81%9A%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%EF%BC%9F"><span class="nav-number">5.2.</span> <span class="nav-text">2. 怎么做技术选型？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%80%8E%E4%B9%88%E7%AE%A1%E7%90%86%E6%8A%80%E6%9C%AF%E5%80%BA%E5%8A%A1%EF%BC%9F"><span class="nav-number">5.3.</span> <span class="nav-text">3. 怎么管理技术债务？</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#29-1-%E6%9E%B6%E6%9E%84%E9%A3%8E%E6%A0%BC%EF%BC%88%E5%88%86%E5%B1%82%E3%80%81%E5%BE%AE%E5%86%85%E6%A0%B8%E3%80%81%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%E3%80%81Serverless%EF%BC%89"><span class="nav-number">1.</span> <span class="nav-text">29.1 架构风格（分层、微内核、事件驱动、Serverless）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#29-1-1-%E4%B8%BB%E6%B5%81%E6%9E%B6%E6%9E%84%E9%A3%8E%E6%A0%BC%E5%85%A8%E6%99%AF%E5%AF%B9%E6%AF%94"><span class="nav-number">1.1.</span> <span class="nav-text">29.1.1 主流架构风格全景对比</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#29-1-2-%E6%B7%B1%E5%BA%A6%E5%AE%9E%E8%B7%B5%EF%BC%9ADDD-%E5%88%86%E5%B1%82%E4%B8%8E%E5%85%AD%E8%BE%B9%E5%BD%A2%E6%9E%B6%E6%9E%84%EF%BC%88%E7%AB%AF%E5%8F%A3%E4%B8%8E%E9%80%82%E9%85%8D%E5%99%A8%EF%BC%89"><span class="nav-number">1.2.</span> <span class="nav-text">29.1.2 深度实践：DDD 分层与六边形架构（端口与适配器）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#29-1-3-%E5%BE%AE%E5%86%85%E6%A0%B8%E4%B8%8E%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%E7%9A%84%E5%85%B8%E5%9E%8B%E8%90%BD%E5%9C%B0"><span class="nav-number">1.3.</span> <span class="nav-text">29.1.3 微内核与事件驱动的典型落地</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#29-2-%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E8%AE%BA%EF%BC%884-1-%E8%A7%86%E5%9B%BE%E3%80%81C4-%E6%A8%A1%E5%9E%8B%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">29.2 架构设计方法论（4+1 视图、C4 模型）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#29-2-1-Kruchten-4-1-%E8%A7%86%E5%9B%BE%E6%A8%A1%E5%9E%8B"><span class="nav-number">2.1.</span> <span class="nav-text">29.2.1 Kruchten 4+1 视图模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#29-2-2-C4-%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%88%98%EF%BC%9A%E7%94%B5%E5%95%86%E4%B8%8B%E5%8D%95%E7%B3%BB%E7%BB%9F"><span class="nav-number">2.2.</span> <span class="nav-text">29.2.2 C4 模型实战：电商下单系统</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#29-3-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%9D%83%E8%A1%A1%E5%86%B3%E7%AD%96"><span class="nav-number">3.</span> <span class="nav-text">29.3 技术选型与权衡决策</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#29-3-1-%E9%80%89%E5%9E%8B%E4%BA%94%E5%A4%A7%E8%AF%84%E4%BC%B0%E7%BB%B4%E5%BA%A6"><span class="nav-number">3.1.</span> <span class="nav-text">29.3.1 选型五大评估维度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#29-3-2-%E5%8A%A0%E6%9D%83%E8%AF%84%E5%88%86%E7%9F%A9%E9%98%B5%E4%B8%8E-PoC-%E9%AA%8C%E8%AF%81"><span class="nav-number">3.2.</span> <span class="nav-text">29.3.2 加权评分矩阵与 PoC 验证</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#29-3-3-%E6%9E%B6%E6%9E%84%E5%86%B3%E7%AD%96%E8%AE%B0%E5%BD%95%EF%BC%88ADR%EF%BC%89%E6%A0%87%E5%87%86%E6%A8%A1%E6%9D%BF"><span class="nav-number">3.3.</span> <span class="nav-text">29.3.3 架构决策记录（ADR）标准模板</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#29-4-%E6%9E%B6%E6%9E%84%E8%AF%84%E5%AE%A1%E4%B8%8E%E6%B2%BB%E7%90%86"><span class="nav-number">4.</span> <span class="nav-text">29.4 架构评审与治理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#29-4-1-RFC-%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88%E8%AF%84%E5%AE%A1-Checklist"><span class="nav-number">4.1.</span> <span class="nav-text">29.4.1 RFC &#x2F; 技术方案评审 Checklist</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#29-4-2-ATAM-%E8%B4%A8%E9%87%8F%E5%B1%9E%E6%80%A7%E6%9D%83%E8%A1%A1%E5%88%86%E6%9E%90"><span class="nav-number">4.2.</span> <span class="nav-text">29.4.2 ATAM 质量属性权衡分析</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#29-4-3-%E6%9E%B6%E6%9E%84%E9%80%82%E5%BA%94%E5%BA%A6%E5%87%BD%E6%95%B0%E4%B8%8E-ArchUnit-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B2%BB%E7%90%86"><span class="nav-number">4.3.</span> <span class="nav-text">29.4.3 架构适应度函数与 ArchUnit 自动化治理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#29-5-%E6%8A%80%E6%9C%AF%E5%80%BA%E5%8A%A1%E7%AE%A1%E7%90%86"><span class="nav-number">5.</span> <span class="nav-text">29.5 技术债务管理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#29-5-1-Martin-Fowler-%E6%8A%80%E6%9C%AF%E5%80%BA%E5%8A%A1%E5%9B%9B%E8%B1%A1%E9%99%90"><span class="nav-number">5.1.</span> <span class="nav-text">29.5.1 Martin Fowler 技术债务四象限</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#29-5-2-%E9%87%8F%E5%8C%96%E8%AF%86%E5%88%AB%E4%B8%8E%E5%8F%AF%E6%8C%81%E7%BB%AD%E5%81%BF%E8%BF%98%E6%9C%BA%E5%88%B6"><span class="nav-number">5.2.</span> <span class="nav-text">29.5.2 量化识别与可持续偿还机制</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%A2%E8%AF%95%E7%B2%BE%E9%80%89"><span class="nav-number">6.</span> <span class="nav-text">面试精选</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E9%9D%A2%E5%AF%B9%E4%B8%80%E4%B8%AA%E5%85%A8%E6%96%B0%E7%9A%84%E4%B8%AD%E5%A4%A7%E5%9E%8B%E4%B8%9A%E5%8A%A1%E7%B3%BB%E7%BB%9F%EF%BC%8C%E4%BD%A0%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E5%AE%8C%E6%95%B4%E6%AD%A5%E9%AA%A4%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-number">6.1.</span> <span class="nav-text">1. 面对一个全新的中大型业务系统，你的架构设计完整步骤是什么？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-DDD-%E5%88%86%E5%B1%82-%E5%85%AD%E8%BE%B9%E5%BD%A2%E6%9E%B6%E6%9E%84%E4%B8%8E%E4%BC%A0%E7%BB%9F%E4%B8%89%E5%B1%82%E6%9E%B6%E6%9E%84%E6%9C%80%E6%9C%AC%E8%B4%A8%E7%9A%84%E5%8C%BA%E5%88%AB%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-number">6.2.</span> <span class="nav-text">2. DDD 分层 &#x2F; 六边形架构与传统三层架构最本质的区别是什么？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%9B%A2%E9%98%9F%E6%88%90%E5%91%98%E5%AF%B9%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%BA%89%E6%89%A7%E4%B8%8D%E4%B8%8B%EF%BC%88%E4%BE%8B%E5%A6%82-Kafka-vs-RocketMQ%EF%BC%89%EF%BC%8C%E4%BD%A0%E4%BD%9C%E4%B8%BA%E6%9E%B6%E6%9E%84%E5%B8%88%E5%A6%82%E4%BD%95%E6%8E%A8%E8%BF%9B%E5%86%B3%E7%AD%96%EF%BC%9F"><span class="nav-number">6.3.</span> <span class="nav-text">3. 团队成员对技术选型争执不下（例如 Kafka vs RocketMQ），你作为架构师如何推进决策？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%A6%82%E4%BD%95%E9%98%B2%E6%AD%A2%E9%9A%8F%E7%9D%80%E4%B8%9A%E5%8A%A1%E8%BF%AD%E4%BB%A3%EF%BC%8C%E7%B2%BE%E5%BF%83%E8%AE%BE%E8%AE%A1%E7%9A%84%E6%9E%B6%E6%9E%84%E9%80%90%E6%B8%90%E8%85%90%E5%8C%96%E4%B8%BA%E2%80%9C%E5%A4%A7%E6%B3%A5%E7%90%83%E2%80%9D%EF%BC%9F"><span class="nav-number">6.4.</span> <span class="nav-text">4. 如何防止随着业务迭代，精心设计的架构逐渐腐化为“大泥球”？</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -147,7 +147,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">43</span>
+          <span class="site-state-item-count">46</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -158,7 +158,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">101</span>
+        <span class="site-state-item-count">117</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -226,7 +226,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-06-28 22:18:05" itemprop="dateModified" datetime="2026-06-28T22:18:05+08:00">2026-06-28</time>
+      <time title="修改时间：2026-12-29 16:31:56" itemprop="dateModified" datetime="2026-12-29T16:31:56+08:00">2026-12-29</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -252,57 +252,287 @@
 </blockquote>
 <span id="more"></span>
 
-<h2 id="29-1-架构风格"><a href="#29-1-架构风格" class="headerlink" title="29.1 架构风格"></a>29.1 架构风格</h2><table>
+<h2 id="29-1-架构风格（分层、微内核、事件驱动、Serverless）"><a href="#29-1-架构风格（分层、微内核、事件驱动、Serverless）" class="headerlink" title="29.1 架构风格（分层、微内核、事件驱动、Serverless）"></a>29.1 架构风格（分层、微内核、事件驱动、Serverless）</h2><p>软件架构的核心使命是在业务快速演进的背景下，<strong>控制复杂度、隔离变化、并在质量属性（性能、可用性、扩展性、成本）之间做出明智权衡</strong>。没有“银弹架构”，只有最契合当前业务阶段与团队规模的架构风格。</p>
+<h3 id="29-1-1-主流架构风格全景对比"><a href="#29-1-1-主流架构风格全景对比" class="headerlink" title="29.1.1 主流架构风格全景对比"></a>29.1.1 主流架构风格全景对比</h3><table>
 <thead>
 <tr>
-<th>风格</th>
-<th>特点</th>
-<th>适用场景</th>
+<th>架构风格</th>
+<th>核心思想</th>
+<th>核心优势</th>
+<th>主要局限</th>
+<th>典型适用场景</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>分层架构</td>
-<td>按职责分层（表示层&#x2F;业务层&#x2F;数据层）</td>
-<td>大多数 Web 应用</td>
+<td><strong>经典分层架构</strong></td>
+<td>按技术职责水平切分（Controller &#x2F; Service &#x2F; DAO）</td>
+<td>简单直观、学习成本低、工程规范统一</td>
+<td>业务膨胀后易退化为“大泥球”和贫血 Service</td>
+<td>常规 CRUD 管理系统、中小型 Web 应用</td>
 </tr>
 <tr>
-<td>微内核架构</td>
-<td>核心 + 插件</td>
-<td>IDE、规则引擎</td>
+<td><strong>DDD 分层 &#x2F; 六边形架构</strong></td>
+<td>以领域模型为中心，通过端口与适配器实现依赖倒置</td>
+<td>领域逻辑高度内聚、与数据库&#x2F;框架解耦、易单元测试</td>
+<td>前期建模与分层映射代码量较高</td>
+<td>复杂核心业务域（交易、履约、清结算、保险）</td>
 </tr>
 <tr>
-<td>事件驱动架构</td>
-<td>事件生产者 → 事件总线 → 消费者</td>
-<td>解耦、异步处理</td>
+<td><strong>微内核架构（插件化）</strong></td>
+<td>稳定精简的核心系统 + 可热插拔的功能扩展插件</td>
+<td>极强扩展性、核心稳定、便于开放生态</td>
+<td>插件隔离与版本兼容治理复杂</td>
+<td>IDE（IDEA）、规则引擎、Dubbo SPI、支付渠道路由</td>
 </tr>
 <tr>
-<td>Serverless</td>
-<td>函数即服务，按需执行</td>
-<td>低频触发、突发流量</td>
+<td><strong>事件驱动架构（EDA）</strong></td>
+<td>组件通过异步事件解耦协作（发布&#x2F;订阅）</td>
+<td>削峰填谷、高吞吐、系统松耦合易于新增下游</td>
+<td>最终一致性难排查、易产生隐式事件风暴</td>
+<td>订单后置履约、实时风控、监控告警、审计流</td>
 </tr>
 <tr>
-<td>CQRS</td>
-<td>读写分离模型</td>
-<td>复杂查询、高并发读</td>
+<td><strong>Serverless（FaaS + BaaS）</strong></td>
+<td>屏蔽服务器运维，函数按事件触发与实际执行计费</td>
+<td>零闲置成本、秒级弹性伸缩、极致聚焦业务代码</td>
+<td>冷启动延迟、厂商锁定、不适合长连接与高状态服务</td>
+<td>图片&#x2F;视频转码、定时报表、Webhook、突发流量任务</td>
+</tr>
+<tr>
+<td><strong>CQRS（读写分离模型）</strong></td>
+<td>命令（写）与查询（读）采用独立的数据模型与存储</td>
+<td>写入强校验与复杂高频检索互不干扰</td>
+<td>读写同步延迟、架构复杂度翻倍</td>
+<td>电商订单中心（MySQL 写 + ES 查）、Feed 流</td>
 </tr>
 </tbody></table>
-<hr>
-<h2 id="29-2-架构设计方法论"><a href="#29-2-架构设计方法论" class="headerlink" title="29.2 架构设计方法论"></a>29.2 架构设计方法论</h2><p><strong>4+1 视图模型：</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">逻辑视图：系统的功能需求（类图、对象图）</span><br><span class="line">开发视图：代码组织结构（包图、组件图）</span><br><span class="line">进程视图：并发和同步（序列图、协作图）</span><br><span class="line">物理视图：部署拓扑（部署图）</span><br><span class="line">场景视图：用例驱动，验证其他四个视图</span><br></pre></td></tr></table></figure>
+<h3 id="29-1-2-深度实践：DDD-分层与六边形架构（端口与适配器）"><a href="#29-1-2-深度实践：DDD-分层与六边形架构（端口与适配器）" class="headerlink" title="29.1.2 深度实践：DDD 分层与六边形架构（端口与适配器）"></a>29.1.2 深度实践：DDD 分层与六边形架构（端口与适配器）</h3><p>传统三层架构中，<code>OrderService</code> 往往既写业务校验，又拼装 SQL 和 MQ 发送，导致<strong>高层业务规则强依赖底层数据库表结构</strong>。**领域驱动设计（DDD）结合六边形架构（Hexagonal Architecture）<strong>通过</strong>依赖倒置原则（DIP）**把领域层放在绝对核心：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">┌──────────────── 用户接口层 (Interfaces) ────────────────┐</span><br><span class="line">│   REST Controller  │  gRPC Endpoint  │  MQ Consumer    │</span><br><span class="line">└──────────────────────────┬─────────────────────────────┘</span><br><span class="line">                           ▼</span><br><span class="line">┌───────────────── 应用层 (Application) ─────────────────┐</span><br><span class="line">│   OrderAppService（用例编排、事务边界、发领域事件）      │</span><br><span class="line">└──────────────────────────┬─────────────────────────────┘</span><br><span class="line">                           ▼</span><br><span class="line">┌────────────────── 领域层 (Domain 核心) ─────────────────┐</span><br><span class="line">│  Order 聚合根 · Money 值对象 · 领域服务 · OrderRepository(接口) │</span><br><span class="line">└──────────────────────────▲─────────────────────────────┘</span><br><span class="line">                           │ 依赖倒置（实现领域定义的端口接口）</span><br><span class="line">┌─────────────── 基础设施层 (Infrastructure) ─────────────┐</span><br><span class="line">│  OrderRepositoryImpl(MyBatis) · RedisCache · KafkaPublisher │</span><br><span class="line">└────────────────────────────────────────────────────────┘</span><br></pre></td></tr></table></figure>
 
-<p><strong>C4 模型：</strong></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Context（系统上下文）：系统与外部用户/系统的关系</span><br><span class="line">Container（容器）：系统中的应用、数据库、消息队列</span><br><span class="line">Component（组件）：容器中的模块/组件</span><br><span class="line">Code（代码）：组件的类和接口</span><br></pre></td></tr></table></figure>
+<ul>
+<li><strong>领域层（Domain）</strong>：封装核心业务不变量（例如 <code>order.pay(paidAmount)</code> 内部校验订单状态必须为 <code>PENDING</code> 且金额匹配），<strong>不依赖 Spring、MyBatis、Redis 等任何框架注解</strong>，用纯 JUnit 即可在毫秒内完成核心业务单测。</li>
+<li><strong>应用层（Application）</strong>：保持薄层，只负责用例流程编排（加载聚合根 → 调用领域行为 → 持久化 → 发布领域事件），不堆砌业务 <code>if-else</code>。</li>
+<li><strong>基础设施层（Infrastructure）</strong>：作为“适配器”实现领域层定义的 <code>OrderRepository</code>、<code>PaymentGateway</code> 等端口接口，将来将 MySQL 替换为分库分表或 TiDB 时，领域代码零修改。</li>
+</ul>
+<h3 id="29-1-3-微内核与事件驱动的典型落地"><a href="#29-1-3-微内核与事件驱动的典型落地" class="headerlink" title="29.1.3 微内核与事件驱动的典型落地"></a>29.1.3 微内核与事件驱动的典型落地</h3><ul>
+<li><strong>微内核（插件化）</strong>：例如电商营销优惠计算引擎，核心框架只负责构建上下文与编排执行管道，满减券、折扣券、积分抵扣分别作为独立插件通过 SPI 或策略注册表接入，新增促销玩法无需修改内核代码。</li>
+<li><strong>事件驱动（Broker vs Mediator）</strong>：<ul>
+<li><strong>Broker 模式</strong>（去中心化）：订单支付成功后只需发一条 <code>OrderPaidEvent</code>，积分服务、通知服务、风控服务各自独立订阅，彻底解除同步强依赖；为防止数据库提交成功但 MQ 发送失败，生产上常配合 <strong>Transactional Outbox（本地消息表）</strong> 或 Flink CDC 监听 Binlog 投递。</li>
+<li><strong>Mediator 模式</strong>（编排器模式）：面对需要多步协同与逆向补偿的长流程（如跨境履约、Saga 事务），由中央编排器统一调度步骤和状态机。</li>
+</ul>
+</li>
+<li><strong>Java 与 Serverless 冷启动应对</strong>：传统 JVM 启动和类加载较慢，在 FaaS 场景下可通过 <strong>GraalVM Native Image</strong> 提前编译为本地可执行文件，或借助 <strong>CRaC（Coordinated Restore at Checkpoint）&#x2F; AWS Lambda SnapStart</strong> 快照恢复技术将冷启动从数秒压缩至百毫秒级。</li>
+</ul>
+<hr>
+<h2 id="29-2-架构设计方法论（4-1-视图、C4-模型）"><a href="#29-2-架构设计方法论（4-1-视图、C4-模型）" class="headerlink" title="29.2 架构设计方法论（4+1 视图、C4 模型）"></a>29.2 架构设计方法论（4+1 视图、C4 模型）</h2><p>优秀的架构不仅要“设计得好”，更要“<strong>讲得清、画得明</strong>”。不同角色（产品、开发、测试、运维、安全）关注系统的切面完全不同，试图用一张包罗万象的架构图服务所有人往往导致信息过载。</p>
+<h3 id="29-2-1-Kruchten-4-1-视图模型"><a href="#29-2-1-Kruchten-4-1-视图模型" class="headerlink" title="29.2.1 Kruchten 4+1 视图模型"></a>29.2.1 Kruchten 4+1 视图模型</h3><table>
+<thead>
+<tr>
+<th>视图</th>
+<th>核心关注点</th>
+<th>主要受众</th>
+<th>常用 UML &#x2F; 表达图示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>逻辑视图（Logical View）</strong></td>
+<td>系统功能需求、领域边界与核心概念抽象</td>
+<td>业务方、架构师、开发</td>
+<td>类图、领域模型图、状态机图</td>
+</tr>
+<tr>
+<td><strong>开发视图（Development View）</strong></td>
+<td>工程模块划分、代码包结构、组件编译依赖</td>
+<td>开发人员、配置管理</td>
+<td>组件图、包图、Maven 模块依赖图</td>
+</tr>
+<tr>
+<td><strong>进程视图（Process View）</strong></td>
+<td>运行时并发、线程&#x2F;进程通信、同步异步、容错与性能</td>
+<td>架构师、性能工程师</td>
+<td><strong>活动图、序列图（时序图）、状态图</strong></td>
+</tr>
+<tr>
+<td><strong>物理视图（Physical View）</strong></td>
+<td>软件到硬件&#x2F;容器节点的映射、网络拓扑与高可用部署</td>
+<td>运维、SRE、安全团队</td>
+<td>部署图、网络拓扑图（VPC&#x2F;K8s&#x2F;AZ）</td>
+</tr>
+<tr>
+<td><strong>场景视图（Scenarios，+1）</strong></td>
+<td>以关键业务用例串联并验证前四个视图的一致性</td>
+<td>所有干系人</td>
+<td>用例图、核心链路端到端时序图</td>
+</tr>
+</tbody></table>
+<h3 id="29-2-2-C4-模型实战：电商下单系统"><a href="#29-2-2-C4-模型实战：电商下单系统" class="headerlink" title="29.2.2 C4 模型实战：电商下单系统"></a>29.2.2 C4 模型实战：电商下单系统</h3><p><strong>C4 模型</strong>（由 Simon Brown 提出）采用类似电子地图缩放的思路，分四个层级自顶向下呈现架构：<strong>Context（系统上下文）→ Container（容器）→ Component（组件）→ Code（代码）</strong>。以下以“电商下单系统”为例展示前三层核心视图：</p>
+<p><strong>Level 1：System Context（系统上下文图）——聚焦系统边界与外部协作</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">  [ 买家 Buyer ]           [ 商家 Merchant ]</span><br><span class="line">        │ 下单/支付/查询            │ 发货/对账</span><br><span class="line">        ▼                          ▼</span><br><span class="line">┌─────────────────────────────────────────────┐</span><br><span class="line">│             电商交易系统 (E-Commerce)         │</span><br><span class="line">│   提供商品选购、下单锁库、支付回调与履约跟踪     │</span><br><span class="line">└──────┬───────────────────┬──────────────────┘</span><br><span class="line">       │ 发起支付/接收回调   │ 下发运单     │ 发送通知</span><br><span class="line">       ▼                   ▼              ▼</span><br><span class="line"> [ 第三方支付网关 ]    [ 物流履约系统 ]  [ 短信/推送平台 ]</span><br></pre></td></tr></table></figure>
+
+<p><strong>Level 2：Container（容器图）——展示可独立部署的进程、服务与数据存储</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">  [ Web / 移动 App ]</span><br><span class="line">         │ HTTPS</span><br><span class="line">         ▼</span><br><span class="line">  [ API Gateway (Spring Cloud Gateway) ]</span><br><span class="line">         │</span><br><span class="line">    ┌────┴──────────────────────┬────────────────────┐</span><br><span class="line">    ▼                           ▼                    ▼</span><br><span class="line">[ 订单服务 Order Service ]  [ 库存服务 Inventory ]  [ 支付服务 Payment ]</span><br><span class="line">   │       │         │             │                     │</span><br><span class="line">   ▼       ▼         ▼             ▼                     ▼</span><br><span class="line">(MySQL) (Kafka) (Elasticsearch) (Redis + MySQL)     (第三方支付网关)</span><br><span class="line"> 订单主库 领域事件   订单复杂检索    库存预扣/持久化</span><br></pre></td></tr></table></figure>
+
+<p><strong>Level 3：Component（组件图）——深入“订单服务”内部模块职责</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">[ OrderController (REST 接口层) ]</span><br><span class="line">         │</span><br><span class="line">         ▼</span><br><span class="line">[ OrderApplicationService (用例编排 &amp; 事务) ]</span><br><span class="line">    ├──► [ OrderDomainService &amp; Order 聚合根 (状态机/金额校验) ]</span><br><span class="line">    ├──► [ InventoryRpcClient (调用库存服务预扣) ]</span><br><span class="line">    ├──► [ OrderRepositoryImpl (MySQL 订单持久化) ]</span><br><span class="line">    └──► [ OutboxEventPublisher (写入本地消息表异步投递 Kafka) ]</span><br></pre></td></tr></table></figure>
+
+<p><strong>Level 4：Code（代码层）</strong>：具体到类、接口与方法签名，实际工程中无需手工绘制维护，直接通过 IDE 生成类图或阅读代码即可。</p>
+<hr>
+<h2 id="29-3-技术选型与权衡决策"><a href="#29-3-技术选型与权衡决策" class="headerlink" title="29.3 技术选型与权衡决策"></a>29.3 技术选型与权衡决策</h2><p>技术选型最忌讳“<strong>简历驱动开发（Resume-Driven Development）</strong>”——盲目追逐最新、最炫的框架，却忽视团队维护能力与业务真实瓶颈。</p>
+<h3 id="29-3-1-选型五大评估维度"><a href="#29-3-1-选型五大评估维度" class="headerlink" title="29.3.1 选型五大评估维度"></a>29.3.1 选型五大评估维度</h3><ol>
+<li><strong>业务契合度</strong>：是否精准命中核心痛点（如吞吐量、延迟、强一致性或延迟消息需求）。</li>
+<li><strong>成熟度与社区生态</strong>：是否经过大规模生产验证、版本演进是否稳定、文档与排障资料是否完备。</li>
+<li><strong>团队掌控力</strong>：团队熟悉且能兜底的技术 &gt; 理论更强但无人会调优的技术。</li>
+<li><strong>总拥有成本（TCO）</strong>：不仅看软件是否开源免费，更要算清学习成本、人力运维成本、云资源账单与迁移&#x2F;退出成本。</li>
+<li><strong>生态兼容性</strong>：与现有 Spring 生态、监控体系、K8s 运维栈的集成平滑度。</li>
+</ol>
+<h3 id="29-3-2-加权评分矩阵与-PoC-验证"><a href="#29-3-2-加权评分矩阵与-PoC-验证" class="headerlink" title="29.3.2 加权评分矩阵与 PoC 验证"></a>29.3.2 加权评分矩阵与 PoC 验证</h3><p>面对多个候选方案时，先用<strong>加权评分矩阵</strong>客观收敛候选集，再对前两名执行 <strong>PoC（Proof of Concept，概念验证）</strong>——在贴近生产的压测环境验证吞吐、P99 延迟、故障切换恢复时间，杜绝“PPT 选型”。</p>
+<p>以“交易中台选型消息中间件”为例的加权评分矩阵（1~5 分）：</p>
+<table>
+<thead>
+<tr>
+<th>评估维度</th>
+<th>权重</th>
+<th>RocketMQ</th>
+<th>Kafka</th>
+<th>RabbitMQ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>业务特性（事务消息&#x2F;延迟队列&#x2F;死信）</td>
+<td>30%</td>
+<td>5 (1.50)</td>
+<td>2 (0.60)</td>
+<td>4 (1.20)</td>
+</tr>
+<tr>
+<td>吞吐量与水平扩展能力</td>
+<td>25%</td>
+<td>4 (1.00)</td>
+<td>5 (1.25)</td>
+<td>3 (0.75)</td>
+</tr>
+<tr>
+<td>团队运维与排障经验</td>
+<td>25%</td>
+<td>4 (1.00)</td>
+<td>4 (1.00)</td>
+<td>3 (0.75)</td>
+</tr>
+<tr>
+<td>社区活跃度与 Java 生态集成</td>
+<td>20%</td>
+<td>4 (0.80)</td>
+<td>5 (1.00)</td>
+<td>4 (0.80)</td>
+</tr>
+<tr>
+<td><strong>加权总分</strong></td>
+<td><strong>100%</strong></td>
+<td><strong>4.30</strong></td>
+<td><strong>3.85</strong></td>
+<td><strong>3.50</strong></td>
+</tr>
+</tbody></table>
+<h3 id="29-3-3-架构决策记录（ADR）标准模板"><a href="#29-3-3-架构决策记录（ADR）标准模板" class="headerlink" title="29.3.3 架构决策记录（ADR）标准模板"></a>29.3.3 架构决策记录（ADR）标准模板</h3><p>所有重大架构决策都应以轻量文档形式沉淀在代码库的 <code>docs/adr/</code> 目录下（如 <code>0003-use-outbox-instead-of-seata.md</code>），让后来者理解“<strong>当年为什么这么选、放弃了什么、需要承担什么代价</strong>”：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="section"># ADR-0003：订单支付后置履约采用本地消息表（Outbox）+ MQ，而非 Seata AT 分布式事务</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">-</span> <span class="strong">**状态**</span>：已采纳（Accepted）</span><br><span class="line"><span class="bullet">-</span> <span class="strong">**日期**</span>：2026-06-22</span><br><span class="line"><span class="bullet">-</span> <span class="strong">**决策人**</span>：交易架构组</span><br><span class="line"></span><br><span class="line"><span class="section">## 1. 背景（Context）</span></span><br><span class="line">用户完成支付后，需依次更新订单状态、发放会员积分、触发仓储履约通知并发送站内信。大促峰值预计 8,000 TPS，要求支付回调响应 P99 &lt; 150ms，且不能因下游积分服务抖动阻塞主订单入账。</span><br><span class="line"></span><br><span class="line"><span class="section">## 2. 决策（Decision）</span></span><br><span class="line">采用「数据库本地事务 + 本地消息表（Outbox）+ RocketMQ 最终一致性」方案：在同一个本地事务中原子更新订单表与写入事件记录表，由异步中继任务可靠投递至 MQ，下游消费端通过唯一事件 ID 实现幂等处理。</span><br><span class="line"></span><br><span class="line"><span class="section">## 3. 备选方案对比（Alternatives Considered）</span></span><br><span class="line"><span class="bullet">-</span> <span class="strong">**Seata AT 模式**</span>：全局锁机制在高并发热点账户/库存更新下竞争严重，且事务协调器 TC 会拉长调用链路、放大故障半径。</span><br><span class="line"><span class="bullet">-</span> <span class="strong">**同步 RPC 串行调用**</span>：任一非核心下游超时均会拖垮支付回调主链路，可用性不达标。</span><br><span class="line"></span><br><span class="line"><span class="section">## 4. 影响与权衡（Consequences）</span></span><br><span class="line"><span class="bullet">-</span> <span class="strong">**正面影响**</span>：支付主链路仅依赖单库本地事务，吞吐高、延迟可控；下游天然解耦，具备削峰填谷能力。</span><br><span class="line"><span class="bullet">-</span> <span class="strong">**负面代价**</span>：下游业务（如积分到账）存在毫秒~秒级最终一致延迟；需配套建设消息表定时归档、死信告警与幂等防重规范。</span><br></pre></td></tr></table></figure>
 
 <hr>
-<h2 id="29-3-技术选型原则"><a href="#29-3-技术选型原则" class="headerlink" title="29.3 技术选型原则"></a>29.3 技术选型原则</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">1. 成熟度：优先选择经过大规模验证的技术</span><br><span class="line">2. 社区活跃度：GitHub Stars、Issue 处理速度、文档质量</span><br><span class="line">3. 团队能力：团队熟悉的技术 &gt; 不熟悉但更优秀的技术</span><br><span class="line">4. 生态兼容：与现有技术栈的兼容性</span><br><span class="line">5. 长期维护：避免使用已停止维护的项目</span><br></pre></td></tr></table></figure>
+<h2 id="29-4-架构评审与治理"><a href="#29-4-架构评审与治理" class="headerlink" title="29.4 架构评审与治理"></a>29.4 架构评审与治理</h2><p>架构不是画完 PPT 就结束的一次性交付，必须通过<strong>事前评审把关</strong>与<strong>事中自动化治理</strong>防止系统随需求迭代逐步腐化。</p>
+<h3 id="29-4-1-RFC-技术方案评审-Checklist"><a href="#29-4-1-RFC-技术方案评审-Checklist" class="headerlink" title="29.4.1 RFC &#x2F; 技术方案评审 Checklist"></a>29.4.1 RFC &#x2F; 技术方案评审 Checklist</h3><p>任何中大型需求或核心链路改造上线前，应提交简明的 RFC（Request for Comments）技术方案并对照以下六个维度评审：</p>
+<table>
+<thead>
+<tr>
+<th>评审维度</th>
+<th>必查核心问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>业务与领域边界</strong></td>
+<td>职责归属是否合理？是否存在跨服务直连他人数据库或循环调用？是否过度设计？</td>
+</tr>
+<tr>
+<td><strong>容量与性能预算</strong></td>
+<td>峰值 QPS、日增数据量、3 年存储容量是否估算？核心 SQL 是否有执行计划验证？是否存在大 Key &#x2F; 热点 Key？</td>
+</tr>
+<tr>
+<td><strong>高可用与容灾</strong></td>
+<td>是否存在单点故障（SPOF）？下游超时&#x2F;宕机时的限流、熔断、降级预案是什么？写接口是否保证幂等？</td>
+</tr>
+<tr>
+<td><strong>安全与合规</strong></td>
+<td>接口是否有认证鉴权与水平越权校验（如检查 <code>order.userId == currentUserId</code>）？敏感字段是否加密&#x2F;脱敏？</td>
+</tr>
+<tr>
+<td><strong>可观测性</strong></td>
+<td>新增核心业务指标、关键日志（含 TraceId）和告警阈值是否同步设计？</td>
+</tr>
+<tr>
+<td><strong>变更与回滚策略</strong></td>
+<td>数据库 DDL 是否满足<strong>向后兼容（先加列&#x2F;双写，绝不直接删改线上正在读的列）</strong>？是否支持灰度开关与一键回滚？</td>
+</tr>
+</tbody></table>
+<h3 id="29-4-2-ATAM-质量属性权衡分析"><a href="#29-4-2-ATAM-质量属性权衡分析" class="headerlink" title="29.4.2 ATAM 质量属性权衡分析"></a>29.4.2 ATAM 质量属性权衡分析</h3><p><strong>ATAM（Architecture Tradeoff Analysis Method）</strong> 强调架构评审的核心不是纠结细节语法，而是识别<strong>敏感点（Sensitivity Points）<strong>与</strong>权衡点（Tradeoff Points）</strong>。例如：</p>
+<ul>
+<li>提高加密与鉴权强度（安全性 ↑）会增加 CPU 耗时（性能 ↓）；</li>
+<li>拆分为细粒度微服务（团队独立交付 ↑）会增加网络序列化开销与分布式事务复杂度（延迟 ↑、排障成本 ↑）；</li>
+<li>引入多级本地缓存（吞吐 ↑、延迟 ↓）会牺牲强一致性（一致性 ↓）。</li>
+</ul>
+<p>评审时应将模糊的“系统要快、要稳”转化为<strong>可度量的质量属性场景</strong>（例如：“在双十一 10,000 QPS 突发流量下，当推荐服务不可用时，首页接口在 500ms 内自动降级返回兜底榜单，核心下单成功率保持 ≥ 99.95%”）。</p>
+<h3 id="29-4-3-架构适应度函数与-ArchUnit-自动化治理"><a href="#29-4-3-架构适应度函数与-ArchUnit-自动化治理" class="headerlink" title="29.4.3 架构适应度函数与 ArchUnit 自动化治理"></a>29.4.3 架构适应度函数与 ArchUnit 自动化治理</h3><p>靠口头规范和人工 Code Review 很难长期阻止“Controller 偷偷直接调 Mapper”、“Domain 层引入了 Spring 事务注解”等架构腐蚀行为。《演进式架构》提出<strong>架构适应度函数（Fitness Functions）</strong>——将架构约束写成自动化测试放进 CI 流水线，一旦违规直接构建失败！</p>
+<p>Java 生态中最常用的工具是 <strong>ArchUnit</strong>，下面是一段可直接集成进 JUnit 5 的架构守护测试：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> com.tngtech.archunit.core.domain.JavaClasses;</span><br><span class="line"><span class="keyword">import</span> com.tngtech.archunit.core.importer.ClassFileImporter;</span><br><span class="line"><span class="keyword">import</span> com.tngtech.archunit.core.importer.ImportOption;</span><br><span class="line"><span class="keyword">import</span> org.junit.jupiter.api.Test;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> <span class="keyword">static</span> com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;</span><br><span class="line"><span class="keyword">import</span> <span class="keyword">static</span> com.tngtech.archunit.library.Architectures.layeredArchitecture;</span><br><span class="line"><span class="keyword">import</span> <span class="keyword">static</span> com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">ArchitectureGovernanceTest</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> <span class="type">JavaClasses</span> <span class="variable">classes</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ClassFileImporter</span>()</span><br><span class="line">            .withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)</span><br><span class="line">            .importPackages(<span class="string">&quot;com.example.order&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Test</span></span><br><span class="line">    <span class="keyword">void</span> <span class="title function_">shouldRespectDddLayeredArchitecture</span><span class="params">()</span> &#123;</span><br><span class="line">        layeredArchitecture()</span><br><span class="line">                .consideringAllDependencies()</span><br><span class="line">                .layer(<span class="string">&quot;Interfaces&quot;</span>).definedBy(<span class="string">&quot;..interfaces..&quot;</span>)</span><br><span class="line">                .layer(<span class="string">&quot;Application&quot;</span>).definedBy(<span class="string">&quot;..application..&quot;</span>)</span><br><span class="line">                .layer(<span class="string">&quot;Domain&quot;</span>).definedBy(<span class="string">&quot;..domain..&quot;</span>)</span><br><span class="line">                .layer(<span class="string">&quot;Infrastructure&quot;</span>).definedBy(<span class="string">&quot;..infrastructure..&quot;</span>)</span><br><span class="line">                .whereLayer(<span class="string">&quot;Interfaces&quot;</span>).mayNotBeAccessedByAnyLayer()</span><br><span class="line">                .whereLayer(<span class="string">&quot;Application&quot;</span>).mayOnlyBeAccessedByLayers(<span class="string">&quot;Interfaces&quot;</span>)</span><br><span class="line">                .whereLayer(<span class="string">&quot;Domain&quot;</span>).mayOnlyBeAccessedByLayers(<span class="string">&quot;Application&quot;</span>, <span class="string">&quot;Infrastructure&quot;</span>, <span class="string">&quot;Interfaces&quot;</span>)</span><br><span class="line">                .whereLayer(<span class="string">&quot;Infrastructure&quot;</span>).mayNotBeAccessedByAnyLayer()</span><br><span class="line">                .check(classes);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Test</span></span><br><span class="line">    <span class="keyword">void</span> <span class="title function_">domainLayerShouldNotDependOnSpringFramework</span><span class="params">()</span> &#123;</span><br><span class="line">        noClasses()</span><br><span class="line">                .that().resideInAPackage(<span class="string">&quot;..domain..&quot;</span>)</span><br><span class="line">                .should().dependOnClassesThat()</span><br><span class="line">                .resideInAnyPackage(<span class="string">&quot;org.springframework..&quot;</span>, <span class="string">&quot;org.apache.ibatis..&quot;</span>)</span><br><span class="line">                .check(classes);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Test</span></span><br><span class="line">    <span class="keyword">void</span> <span class="title function_">packagesShouldBeFreeOfCycles</span><span class="params">()</span> &#123;</span><br><span class="line">        slices()</span><br><span class="line">                .matching(<span class="string">&quot;com.example.order.(*)..&quot;</span>)</span><br><span class="line">                .should().beFreeOfCycles()</span><br><span class="line">                .check(classes);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <hr>
-<h2 id="29-4-技术债务管理"><a href="#29-4-技术债务管理" class="headerlink" title="29.4 技术债务管理"></a>29.4 技术债务管理</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">技术债务类型：</span><br><span class="line">├── 故意的债务：为了赶工期的临时方案</span><br><span class="line">├── 无意的债务：设计不足导致的债务</span><br><span class="line">├── 老旧的技术：已过时的技术栈</span><br><span class="line">└── 缺失的文档：缺少必要的文档和注释</span><br><span class="line"></span><br><span class="line">管理策略：</span><br><span class="line">1. 识别：代码审查、静态分析、架构适应度函数</span><br><span class="line">2. 评估：影响范围、修复成本、业务影响</span><br><span class="line">3. 排期：纳入迭代计划，分配时间偿还</span><br><span class="line">4. 预防：代码规范、自动化测试、定期重构</span><br></pre></td></tr></table></figure>
-
+<h2 id="29-5-技术债务管理"><a href="#29-5-技术债务管理" class="headerlink" title="29.5 技术债务管理"></a>29.5 技术债务管理</h2><p>Ward Cunningham 提出“技术债务”隐喻：就像金融借债可以加速当下发展一样，合理的临时妥协能帮团队抢占市场窗口；但如果只借不还，复利式的“利息”（需求交付越来越慢、改一处崩三处、线上故障频发）终将拖垮整个研发团队。</p>
+<h3 id="29-5-1-Martin-Fowler-技术债务四象限"><a href="#29-5-1-Martin-Fowler-技术债务四象限" class="headerlink" title="29.5.1 Martin Fowler 技术债务四象限"></a>29.5.1 Martin Fowler 技术债务四象限</h3><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>鲁莽（Reckless）</strong></th>
+<th><strong>谨慎（Prudent）</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>刻意（Deliberate）</strong></td>
+<td>“没时间做设计，先硬编码糊上去再说”<br><em>(高危，需通过流程与评审严控)</em></td>
+<td>“为了赶大促节点先上简化版，已建 ADR 记录并排期下个迭代重构”<br><em>(健康的商业权衡)</em></td>
+</tr>
+<tr>
+<td><strong>无意（Inadvertent）</strong></td>
+<td>“什么是分层解耦和事务传播？”<br><em>(根源在于工程规范与培训缺失)</em></td>
+<td>“业务跑了一年后，我们才真正理解这个领域应该怎么划分边界”<br><em>(认知演进的必然产物，最常见)</em></td>
+</tr>
+</tbody></table>
+<h3 id="29-5-2-量化识别与可持续偿还机制"><a href="#29-5-2-量化识别与可持续偿还机制" class="headerlink" title="29.5.2 量化识别与可持续偿还机制"></a>29.5.2 量化识别与可持续偿还机制</h3><ol>
+<li><strong>量化度量（让债务可见）</strong>：<ul>
+<li>借助 SonarQube 持续追踪代码异味、重复率、圈复杂度与单元测试覆盖率；</li>
+<li>结合 Git 历史定位 <strong>Hotspot 热点文件</strong>（高频修改 + 高复杂度 + 高缺陷率的交集），优先偿还“利息最高”的核心模块债务，而不是重写那些一年都不改一次的稳定老代码。</li>
+</ul>
+</li>
+<li><strong>建立固定治理预算</strong>：<ul>
+<li>在每个迭代周期中明确预留 <strong>15%~20% 的研发容量</strong>专项用于技术债清理、框架升级与性能治理；</li>
+<li>推行<strong>童子军原则</strong>（每次修改业务代码时，顺手把触及的局部命名、重复逻辑与缺失单测打磨得更干净）。</li>
+</ul>
+</li>
+<li><strong>用业务语言推动重型重构</strong>：<ul>
+<li>向产品与管理层争取排期时，不要只说“代码太丑要重构”，而要翻译为业务收益：例如“拆分订单大表并解耦强依赖，可将大促扩容耗时从 2 小时缩短至 5 分钟，降低 P1 故障风险，同时把新营销活动接入周期从 2 周压缩至 3 天”。</li>
+<li>推行**绞杀者模式（Strangler Fig Pattern）**渐进式替换遗留系统：在网关层逐步将新流量切到重构后的新模块，小步验证、随时可退，避免“停掉业务重写半年”的高风险豪赌。</li>
+</ul>
+</li>
+</ol>
 <hr>
-<h2 id="面试精选"><a href="#面试精选" class="headerlink" title="面试精选"></a>面试精选</h2><h3 id="1-怎么做架构设计？"><a href="#1-怎么做架构设计？" class="headerlink" title="1. 怎么做架构设计？"></a>1. 怎么做架构设计？</h3><p>1）理解业务需求和非功能需求（性能、可用性、扩展性）。2）选择架构风格（分层、微服务、事件驱动）。3）定义核心模块和接口。4）考虑数据存储方案。5）设计部署架构。6）识别风险和技术选型。7）输出架构文档（C4 模型）。</p>
-<h3 id="2-怎么做技术选型？"><a href="#2-怎么做技术选型？" class="headerlink" title="2. 怎么做技术选型？"></a>2. 怎么做技术选型？</h3><p>成熟度 &gt; 社区活跃度 &gt; 团队能力 &gt; 生态兼容 &gt; 长期维护。避免追新，选择经过大规模验证的技术。团队不熟悉的技术需要评估学习成本。</p>
-<h3 id="3-怎么管理技术债务？"><a href="#3-怎么管理技术债务？" class="headerlink" title="3. 怎么管理技术债务？"></a>3. 怎么管理技术债务？</h3><p>识别（代码审查+静态分析）→ 评估（影响和成本）→ 排期（纳入迭代）→ 预防（规范+测试+定期重构）。每个迭代分配 20% 时间处理技术债务。</p>
+<h2 id="面试精选"><a href="#面试精选" class="headerlink" title="面试精选"></a>面试精选</h2><h3 id="1-面对一个全新的中大型业务系统，你的架构设计完整步骤是什么？"><a href="#1-面对一个全新的中大型业务系统，你的架构设计完整步骤是什么？" class="headerlink" title="1. 面对一个全新的中大型业务系统，你的架构设计完整步骤是什么？"></a>1. 面对一个全新的中大型业务系统，你的架构设计完整步骤是什么？</h3><ol>
+<li><strong>澄清目标与边界</strong>：对齐核心业务用例（P0&#x2F;P1）与非功能需求（峰值 QPS、延迟 SLA、一致性级别、可用性 99.9%&#x2F;99.99%、数据合规）。</li>
+<li><strong>领域建模与风格选型</strong>：划分限界上下文与服务边界，决定先做模块化单体还是微服务，确定核心存储与异步解耦策略。</li>
+<li><strong>分层出图（C4 模型）</strong>：用 Context &#x2F; Container &#x2F; Component 图沉淀模块职责、核心数据模型与端到端读写时序。</li>
+<li><strong>识别风险与权衡记录（ADR）</strong>：梳理热点、并发冲突、单点故障与容灾预案，对关键技术选型做加权评分和 PoC，形成 ADR 文档。</li>
+<li><strong>组织 RFC 评审与落地治理</strong>：拉齐研发、测试、运维评审容量与回滚预案，并在代码库中引入 ArchUnit 与可观测指标持续守护架构。</li>
+</ol>
+<h3 id="2-DDD-分层-六边形架构与传统三层架构最本质的区别是什么？"><a href="#2-DDD-分层-六边形架构与传统三层架构最本质的区别是什么？" class="headerlink" title="2. DDD 分层 &#x2F; 六边形架构与传统三层架构最本质的区别是什么？"></a>2. DDD 分层 &#x2F; 六边形架构与传统三层架构最本质的区别是什么？</h3><p>传统三层架构是<strong>以数据库表为中心的自底向上依赖</strong>（Controller → Service → DAO），业务逻辑极易退化为操作数据表的过程式脚本，更换存储或测试核心规则非常困难；DDD 与六边形架构则是<strong>以领域模型为中心并引入依赖倒置（DIP）</strong>，领域层定义仓储等端口接口且不依赖任何框架，基础设施层反向实现领域接口，使核心业务规则内聚、稳定、可独立演进和单测。</p>
+<h3 id="3-团队成员对技术选型争执不下（例如-Kafka-vs-RocketMQ），你作为架构师如何推进决策？"><a href="#3-团队成员对技术选型争执不下（例如-Kafka-vs-RocketMQ），你作为架构师如何推进决策？" class="headerlink" title="3. 团队成员对技术选型争执不下（例如 Kafka vs RocketMQ），你作为架构师如何推进决策？"></a>3. 团队成员对技术选型争执不下（例如 Kafka vs RocketMQ），你作为架构师如何推进决策？</h3><p>避免陷入“喜好之争”：首先回到业务约束明确硬指标（是否强依赖延迟消息&#x2F;事务消息&#x2F;海量日志吞吐）；其次制定透明的加权评分矩阵，把团队运维经验与 TCO 纳入权重；对于争议焦点安排 2~3 天限时 PoC 用压测数据说话；最后输出正式 <strong>ADR</strong> 写清选型理由与已知代价，做到“充分讨论、明确拍板、共识落地”。</p>
+<h3 id="4-如何防止随着业务迭代，精心设计的架构逐渐腐化为“大泥球”？"><a href="#4-如何防止随着业务迭代，精心设计的架构逐渐腐化为“大泥球”？" class="headerlink" title="4. 如何防止随着业务迭代，精心设计的架构逐渐腐化为“大泥球”？"></a>4. 如何防止随着业务迭代，精心设计的架构逐渐腐化为“大泥球”？</h3><p>采取“<strong>流程 + 工具 + 文化</strong>”三道防线：事前通过 RFC 评审守住边界与 DDL 兼容性；事中把架构规则编码为 <strong>ArchUnit 适应度函数</strong>、SonarQube 质量门禁和 API 契约测试放入 CI 强制卡点；事后通过每迭代 15%~20% 的技术债预算持续清理高频变更热点，防止破窗效应蔓延。</p>
+<hr>
+<p><strong>系列导航</strong>：📖 返回总纲：<a href="/2026/06/14/Java%E5%BC%80%E5%8F%91%E5%B7%A5%E7%A8%8B%E5%B8%88%E5%AD%A6%E4%B9%A0%E8%BF%9B%E9%98%B6%E5%A4%A7%E7%BA%B2/" title="Java 开发工程师 · 深入浅出学习进阶大纲">Java 进阶学习大纲</a> ｜ ⬅️ 上一篇：<a href="/2026/06/21/%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E7%AB%A0%EF%BC%9ACICD%E4%B8%8E%E7%9B%91%E6%8E%A7/" title="CI&#x2F;CD 流水线与监控告警体系">CI&#x2F;CD 流水线与监控告警体系</a> ｜ ➡️ 下一篇：<a href="/2026/06/22/%E7%AC%AC%E4%B8%89%E5%8D%81%E7%AB%A0%EF%BC%9A%E4%B8%AD%E9%97%B4%E4%BB%B6%E8%AE%BE%E8%AE%A1/" title="手写中间件：IoC、RPC、消息队列、连接池与网关">手写中间件：IoC、RPC、消息队列、连接池与网关</a></p>
 
     </div>
 
@@ -326,8 +556,8 @@
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2026/06/22/%E7%AC%AC%E4%B8%89%E5%8D%81%E7%AB%A0%EF%BC%9A%E4%B8%AD%E9%97%B4%E4%BB%B6%E8%AE%BE%E8%AE%A1/" rel="next" title="手写中间件：IoC、RPC、消息队列">
-                  手写中间件：IoC、RPC、消息队列 <i class="fa fa-angle-right"></i>
+                <a href="/2026/06/22/%E7%AC%AC%E4%B8%89%E5%8D%81%E7%AB%A0%EF%BC%9A%E4%B8%AD%E9%97%B4%E4%BB%B6%E8%AE%BE%E8%AE%A1/" rel="next" title="手写中间件：IoC、RPC、消息队列、连接池与网关">
+                  手写中间件：IoC、RPC、消息队列、连接池与网关 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>

@@ -28,7 +28,7 @@
 <meta property="og:description" content="本文是「Java 进阶之路」系列的一部分，聚焦实战与面试。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-06-15T08:00:00.000Z">
-<meta property="article:modified_time" content="2026-06-28T14:18:05.470Z">
+<meta property="article:modified_time" content="2026-12-29T08:31:56.857Z">
 <meta property="article:author" content="zorpan">
 <meta property="article:tag" content="JVM">
 <meta property="article:tag" content="Java">
@@ -134,7 +134,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#10-1-JVM-%E5%86%85%E5%AD%98%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.</span> <span class="nav-text">10.1 JVM 内存模型</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-1-1-%E8%BF%90%E8%A1%8C%E6%97%B6%E6%95%B0%E6%8D%AE%E5%8C%BA"><span class="nav-number">1.1.</span> <span class="nav-text">10.1.1 运行时数据区</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-1-2-%E5%90%84%E5%8C%BA%E5%9F%9F%E8%AF%A6%E8%A7%A3"><span class="nav-number">1.2.</span> <span class="nav-text">10.1.2 各区域详解</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-2-%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E7%AE%97%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">10.2 垃圾回收算法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-2-1-%E5%AF%B9%E8%B1%A1%E5%AD%98%E6%B4%BB%E5%88%A4%E5%AE%9A"><span class="nav-number">2.1.</span> <span class="nav-text">10.2.1 对象存活判定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-2-2-%E5%9B%9B%E7%A7%8D%E5%BC%95%E7%94%A8%E7%B1%BB%E5%9E%8B"><span class="nav-number">2.2.</span> <span class="nav-text">10.2.2 四种引用类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-2-3-%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E7%AE%97%E6%B3%95"><span class="nav-number">2.3.</span> <span class="nav-text">10.2.3 垃圾回收算法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-3-%E5%9E%83%E5%9C%BE%E6%94%B6%E9%9B%86%E5%99%A8"><span class="nav-number">3.</span> <span class="nav-text">10.3 垃圾收集器</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-1-%E6%94%B6%E9%9B%86%E5%99%A8%E5%85%A8%E6%99%AF%E5%9B%BE"><span class="nav-number">3.1.</span> <span class="nav-text">10.3.1 收集器全景图</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-2-Serial-Serial-Old"><span class="nav-number">3.2.</span> <span class="nav-text">10.3.2 Serial &#x2F; Serial Old</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-3-Parallel-Scavenge-Parallel-Old%EF%BC%88JDK-8-%E9%BB%98%E8%AE%A4%EF%BC%89"><span class="nav-number">3.3.</span> <span class="nav-text">10.3.3 Parallel Scavenge &#x2F; Parallel Old（JDK 8 默认）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-4-CMS%EF%BC%88Concurrent-Mark-Sweep%EF%BC%89"><span class="nav-number">3.4.</span> <span class="nav-text">10.3.4 CMS（Concurrent Mark Sweep）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-5-G1%EF%BC%88Garbage-First%EF%BC%89%EF%BC%88JDK-9-%E9%BB%98%E8%AE%A4%EF%BC%89"><span class="nav-number">3.5.</span> <span class="nav-text">10.3.5 G1（Garbage-First）（JDK 9+ 默认）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-6-ZGC%EF%BC%88JDK-11-%EF%BC%8CJDK-15-%E6%AD%A3%E5%BC%8F%EF%BC%89"><span class="nav-number">3.6.</span> <span class="nav-text">10.3.6 ZGC（JDK 11+，JDK 15 正式）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-4-%E7%B1%BB%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%E6%A8%A1%E5%9E%8B"><span class="nav-number">4.</span> <span class="nav-text">10.4 类加载机制与双亲委派模型</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-4-1-%E7%B1%BB%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="nav-number">4.1.</span> <span class="nav-text">10.4.1 类的生命周期</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-4-2-%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%E6%A8%A1%E5%9E%8B"><span class="nav-number">4.2.</span> <span class="nav-text">10.4.2 双亲委派模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-4-3-%E6%89%93%E7%A0%B4%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE"><span class="nav-number">4.3.</span> <span class="nav-text">10.4.3 打破双亲委派</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-5-%E8%87%AA%E5%AE%9A%E4%B9%89%E7%B1%BB%E5%8A%A0%E8%BD%BD%E5%99%A8"><span class="nav-number">5.</span> <span class="nav-text">10.5 自定义类加载器</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-6-JIT-%E7%BC%96%E8%AF%91%E4%B8%8E%E9%80%83%E9%80%B8%E5%88%86%E6%9E%90"><span class="nav-number">6.</span> <span class="nav-text">10.6 JIT 编译与逃逸分析</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-6-1-JIT-%E7%BC%96%E8%AF%91"><span class="nav-number">6.1.</span> <span class="nav-text">10.6.1 JIT 编译</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-6-2-%E9%80%83%E9%80%B8%E5%88%86%E6%9E%90"><span class="nav-number">6.2.</span> <span class="nav-text">10.6.2 逃逸分析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-7-JVM-%E8%B0%83%E4%BC%98%E5%AE%9E%E6%88%98"><span class="nav-number">7.</span> <span class="nav-text">10.7 JVM 调优实战</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-7-1-%E5%B8%B8%E7%94%A8-JVM-%E5%8F%82%E6%95%B0"><span class="nav-number">7.1.</span> <span class="nav-text">10.7.1 常用 JVM 参数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-7-2-%E5%B8%B8%E7%94%A8%E8%AF%8A%E6%96%AD%E5%B7%A5%E5%85%B7"><span class="nav-number">7.2.</span> <span class="nav-text">10.7.2 常用诊断工具</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-8-OOM-%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5"><span class="nav-number">8.</span> <span class="nav-text">10.8 OOM 问题排查</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-8-1-%E5%B8%B8%E8%A7%81-OOM-%E7%B1%BB%E5%9E%8B"><span class="nav-number">8.1.</span> <span class="nav-text">10.8.1 常见 OOM 类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-8-2-%E6%8E%92%E6%9F%A5%E6%AD%A5%E9%AA%A4"><span class="nav-number">8.2.</span> <span class="nav-text">10.8.2 排查步骤</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-9-%E5%AD%97%E8%8A%82%E7%A0%81%E7%BB%93%E6%9E%84%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%BC%95%E6%93%8E"><span class="nav-number">9.</span> <span class="nav-text">10.9 字节码结构与执行引擎</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-9-1-class-%E6%96%87%E4%BB%B6%E7%BB%93%E6%9E%84"><span class="nav-number">9.1.</span> <span class="nav-text">10.9.1 class 文件结构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-9-2-%E6%9F%A5%E7%9C%8B%E5%AD%97%E8%8A%82%E7%A0%81"><span class="nav-number">9.2.</span> <span class="nav-text">10.9.2 查看字节码</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%A2%E8%AF%95%E7%B2%BE%E9%80%89"><span class="nav-number">10.</span> <span class="nav-text">面试精选</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-JVM-%E5%86%85%E5%AD%98%E6%A8%A1%E5%9E%8B%E6%9C%89%E5%93%AA%E4%BA%9B%E5%8C%BA%E5%9F%9F%EF%BC%9F"><span class="nav-number">10.1.</span> <span class="nav-text">1. JVM 内存模型有哪些区域？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E7%AE%97%E6%B3%95%E6%9C%89%E5%93%AA%E4%BA%9B%EF%BC%9F"><span class="nav-number">10.2.</span> <span class="nav-text">2. 垃圾回收算法有哪些？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-G1-%E5%92%8C-CMS-%E7%9A%84%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="nav-number">10.3.</span> <span class="nav-text">3. G1 和 CMS 的区别？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%EF%BC%9F%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E8%BF%99%E6%A0%B7%E8%AE%BE%E8%AE%A1%EF%BC%9F"><span class="nav-number">10.4.</span> <span class="nav-text">4. 什么是双亲委派？为什么要这样设计？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%A7%A6%E5%8F%91-Full-GC%EF%BC%9F"><span class="nav-number">10.5.</span> <span class="nav-text">5. 什么时候触发 Full GC？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-%E5%A6%82%E4%BD%95%E6%8E%92%E6%9F%A5-OOM%EF%BC%9F"><span class="nav-number">10.6.</span> <span class="nav-text">6. 如何排查 OOM？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-%E4%BB%80%E4%B9%88%E6%98%AF%E9%80%83%E9%80%B8%E5%88%86%E6%9E%90%EF%BC%9F%E6%9C%89%E4%BB%80%E4%B9%88%E4%BC%98%E5%8C%96%EF%BC%9F"><span class="nav-number">10.7.</span> <span class="nav-text">7. 什么是逃逸分析？有什么优化？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-JDK-8-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%94%A8%E5%85%83%E7%A9%BA%E9%97%B4%E6%9B%BF%E4%BB%A3%E6%B0%B8%E4%B9%85%E4%BB%A3%EF%BC%9F"><span class="nav-number">10.8.</span> <span class="nav-text">8. JDK 8 为什么要用元空间替代永久代？</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#10-1-JVM-%E5%86%85%E5%AD%98%E6%A8%A1%E5%9E%8B%EF%BC%88%E8%BF%90%E8%A1%8C%E6%97%B6%E6%95%B0%E6%8D%AE%E5%8C%BA%EF%BC%89"><span class="nav-number">1.</span> <span class="nav-text">10.1 JVM 内存模型（运行时数据区）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-1-1-%E8%BF%90%E8%A1%8C%E6%97%B6%E6%95%B0%E6%8D%AE%E5%8C%BA%E5%85%A8%E6%99%AF"><span class="nav-number">1.1.</span> <span class="nav-text">10.1.1 运行时数据区全景</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-1-2-%E5%90%84%E5%8C%BA%E5%9F%9F%E8%AF%A6%E8%A7%A3"><span class="nav-number">1.2.</span> <span class="nav-text">10.1.2 各区域详解</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-2-%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E7%AE%97%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">10.2 垃圾回收算法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-2-1-%E5%AF%B9%E8%B1%A1%E5%AD%98%E6%B4%BB%E5%88%A4%E5%AE%9A"><span class="nav-number">2.1.</span> <span class="nav-text">10.2.1 对象存活判定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-2-2-%E5%9B%9B%E7%A7%8D%E5%BC%95%E7%94%A8%E7%B1%BB%E5%9E%8B"><span class="nav-number">2.2.</span> <span class="nav-text">10.2.2 四种引用类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-2-3-%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E7%AE%97%E6%B3%95"><span class="nav-number">2.3.</span> <span class="nav-text">10.2.3 垃圾回收算法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-3-%E5%9E%83%E5%9C%BE%E6%94%B6%E9%9B%86%E5%99%A8"><span class="nav-number">3.</span> <span class="nav-text">10.3 垃圾收集器</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-1-%E6%94%B6%E9%9B%86%E5%99%A8%E5%85%A8%E6%99%AF%E5%9B%BE"><span class="nav-number">3.1.</span> <span class="nav-text">10.3.1 收集器全景图</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-2-Serial-Serial-Old"><span class="nav-number">3.2.</span> <span class="nav-text">10.3.2 Serial &#x2F; Serial Old</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-3-ParNew"><span class="nav-number">3.3.</span> <span class="nav-text">10.3.3 ParNew</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-4-Parallel-Scavenge-Parallel-Old%EF%BC%88JDK-8-%E9%BB%98%E8%AE%A4%EF%BC%89"><span class="nav-number">3.4.</span> <span class="nav-text">10.3.4 Parallel Scavenge &#x2F; Parallel Old（JDK 8 默认）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-5-CMS%EF%BC%88Concurrent-Mark-Sweep%EF%BC%89"><span class="nav-number">3.5.</span> <span class="nav-text">10.3.5 CMS（Concurrent Mark Sweep）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-6-G1%EF%BC%88Garbage-First%EF%BC%8CJDK-9-%E9%BB%98%E8%AE%A4%EF%BC%89"><span class="nav-number">3.6.</span> <span class="nav-text">10.3.6 G1（Garbage-First，JDK 9+ 默认）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-7-ZGC"><span class="nav-number">3.7.</span> <span class="nav-text">10.3.7 ZGC</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-8-Shenandoah"><span class="nav-number">3.8.</span> <span class="nav-text">10.3.8 Shenandoah</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-9-%E4%B8%83%E5%A4%A7%E5%9E%83%E5%9C%BE%E6%94%B6%E9%9B%86%E5%99%A8%E6%B1%87%E6%80%BB%E5%AF%B9%E6%AF%94"><span class="nav-number">3.9.</span> <span class="nav-text">10.3.9 七大垃圾收集器汇总对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-4-%E7%B1%BB%E5%8A%A0%E8%BD%BD%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%E6%A8%A1%E5%9E%8B"><span class="nav-number">4.</span> <span class="nav-text">10.4 类加载机制与双亲委派模型</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-4-1-%E7%B1%BB%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="nav-number">4.1.</span> <span class="nav-text">10.4.1 类的生命周期</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-4-2-%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%E6%A8%A1%E5%9E%8B%EF%BC%88%E5%90%AB-JDK-9-%E6%A8%A1%E5%9D%97%E5%8C%96%E6%BC%94%E8%BF%9B%EF%BC%89"><span class="nav-number">4.2.</span> <span class="nav-text">10.4.2 双亲委派模型（含 JDK 9+ 模块化演进）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-4-3-%E6%89%93%E7%A0%B4%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%E7%9A%84%E5%85%B8%E5%9E%8B%E5%9C%BA%E6%99%AF"><span class="nav-number">4.3.</span> <span class="nav-text">10.4.3 打破双亲委派的典型场景</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-5-%E8%87%AA%E5%AE%9A%E4%B9%89%E7%B1%BB%E5%8A%A0%E8%BD%BD%E5%99%A8"><span class="nav-number">5.</span> <span class="nav-text">10.5 自定义类加载器</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-5-1-%E9%81%B5%E5%BE%AA%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%EF%BC%88%E9%87%8D%E5%86%99-findClass%EF%BC%89"><span class="nav-number">5.1.</span> <span class="nav-text">10.5.1 遵循双亲委派（重写 findClass）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-5-2-%E6%89%93%E7%A0%B4%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%EF%BC%88%E9%87%8D%E5%86%99-loadClass-%E6%97%B6%E7%9A%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5%EF%BC%89"><span class="nav-number">5.2.</span> <span class="nav-text">10.5.2 打破双亲委派（重写 loadClass 时的安全检查）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-6-JIT-%E7%BC%96%E8%AF%91%E4%B8%8E%E9%80%83%E9%80%B8%E5%88%86%E6%9E%90"><span class="nav-number">6.</span> <span class="nav-text">10.6 JIT 编译与逃逸分析</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-6-1-JIT-%E5%8D%B3%E6%97%B6%E7%BC%96%E8%AF%91"><span class="nav-number">6.1.</span> <span class="nav-text">10.6.1 JIT 即时编译</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-6-2-%E9%80%83%E9%80%B8%E5%88%86%E6%9E%90%EF%BC%88Escape-Analysis%EF%BC%89"><span class="nav-number">6.2.</span> <span class="nav-text">10.6.2 逃逸分析（Escape Analysis）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-7-JVM-%E8%B0%83%E4%BC%98%E5%AE%9E%E6%88%98"><span class="nav-number">7.</span> <span class="nav-text">10.7 JVM 调优实战</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-7-1-%E5%B8%B8%E7%94%A8-JVM-%E5%8F%82%E6%95%B0"><span class="nav-number">7.1.</span> <span class="nav-text">10.7.1 常用 JVM 参数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-7-2-%E5%B8%B8%E7%94%A8%E8%AF%8A%E6%96%AD%E4%B8%8E%E7%9B%91%E6%8E%A7%E5%B7%A5%E5%85%B7"><span class="nav-number">7.2.</span> <span class="nav-text">10.7.2 常用诊断与监控工具</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-8-OOM-%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5%E4%B8%8E%E7%BA%BF%E4%B8%8A%E6%A1%88%E4%BE%8B"><span class="nav-number">8.</span> <span class="nav-text">10.8 OOM 问题排查与线上案例</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-8-1-%E5%B8%B8%E8%A7%81-OOM-%E7%B1%BB%E5%9E%8B"><span class="nav-number">8.1.</span> <span class="nav-text">10.8.1 常见 OOM 类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-8-2-%E6%A0%87%E5%87%86%E6%8E%92%E6%9F%A5%E6%AD%A5%E9%AA%A4"><span class="nav-number">8.2.</span> <span class="nav-text">10.8.2 标准排查步骤</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-8-3-%E7%BA%BF%E4%B8%8A-OOM-%E6%8E%92%E6%9F%A5%E5%AE%9E%E6%88%98%E6%A1%88%E4%BE%8B%EF%BC%88MAT-%E5%AE%9A%E4%BD%8D%E9%9D%99%E6%80%81%E7%BC%93%E5%AD%98%E6%B3%84%E6%BC%8F%EF%BC%89"><span class="nav-number">8.3.</span> <span class="nav-text">10.8.3 线上 OOM 排查实战案例（MAT 定位静态缓存泄漏）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-9-%E5%AD%97%E8%8A%82%E7%A0%81%E7%BB%93%E6%9E%84%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%BC%95%E6%93%8E"><span class="nav-number">9.</span> <span class="nav-text">10.9 字节码结构与执行引擎</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-9-1-class-%E6%96%87%E4%BB%B6%E7%BB%93%E6%9E%84"><span class="nav-number">9.1.</span> <span class="nav-text">10.9.1 class 文件结构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-9-2-%E6%9F%A5%E7%9C%8B%E5%AD%97%E8%8A%82%E7%A0%81"><span class="nav-number">9.2.</span> <span class="nav-text">10.9.2 查看字节码</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-9-3-%E6%89%A7%E8%A1%8C%E5%BC%95%E6%93%8E%E6%A0%B8%E5%BF%83%E5%8E%9F%E7%90%86"><span class="nav-number">9.3.</span> <span class="nav-text">10.9.3 执行引擎核心原理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%A2%E8%AF%95%E7%B2%BE%E9%80%89"><span class="nav-number">10.</span> <span class="nav-text">面试精选</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-JVM-%E5%86%85%E5%AD%98%E7%BB%93%E6%9E%84%E6%9C%89%E5%93%AA%E4%BA%9B%E5%8C%BA%E5%9F%9F%EF%BC%9F%E5%92%8C-JMM-%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="nav-number">10.1.</span> <span class="nav-text">1. JVM 内存结构有哪些区域？和 JMM 有什么区别？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E7%AE%97%E6%B3%95%E6%9C%89%E5%93%AA%E4%BA%9B%EF%BC%9F"><span class="nav-number">10.2.</span> <span class="nav-text">2. 垃圾回收算法有哪些？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-G1-%E5%92%8C-CMS-%E7%9A%84%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="nav-number">10.3.</span> <span class="nav-text">3. G1 和 CMS 的区别？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE%EF%BC%9F%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E8%BF%99%E6%A0%B7%E8%AE%BE%E8%AE%A1%EF%BC%9F"><span class="nav-number">10.4.</span> <span class="nav-text">4. 什么是双亲委派？为什么要这样设计？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%A7%A6%E5%8F%91-Full-GC%EF%BC%9F"><span class="nav-number">10.5.</span> <span class="nav-text">5. 什么时候触发 Full GC？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-%E5%A6%82%E4%BD%95%E6%8E%92%E6%9F%A5%E7%BA%BF%E4%B8%8A-OOM%EF%BC%9F"><span class="nav-number">10.6.</span> <span class="nav-text">6. 如何排查线上 OOM？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-%E4%BB%80%E4%B9%88%E6%98%AF%E9%80%83%E9%80%B8%E5%88%86%E6%9E%90%EF%BC%9FHotSpot-%E7%9C%9F%E7%9A%84%E5%AE%9E%E7%8E%B0%E4%BA%86%E6%A0%88%E4%B8%8A%E5%88%86%E9%85%8D%E5%90%97%EF%BC%9F"><span class="nav-number">10.7.</span> <span class="nav-text">7. 什么是逃逸分析？HotSpot 真的实现了栈上分配吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-JDK-8-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E7%94%A8%E5%85%83%E7%A9%BA%E9%97%B4%E6%9B%BF%E4%BB%A3%E6%B0%B8%E4%B9%85%E4%BB%A3%EF%BC%9F"><span class="nav-number">10.8.</span> <span class="nav-text">8. JDK 8 为什么要用元空间替代永久代？</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -149,7 +149,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">43</span>
+          <span class="site-state-item-count">46</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -160,7 +160,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">101</span>
+        <span class="site-state-item-count">117</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -228,7 +228,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-06-28 22:18:05" itemprop="dateModified" datetime="2026-06-28T22:18:05+08:00">2026-06-28</time>
+      <time title="修改时间：2026-12-29 16:31:56" itemprop="dateModified" datetime="2026-12-29T16:31:56+08:00">2026-12-29</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -254,64 +254,75 @@
 </blockquote>
 <span id="more"></span>
 
-<h2 id="10-1-JVM-内存模型"><a href="#10-1-JVM-内存模型" class="headerlink" title="10.1 JVM 内存模型"></a>10.1 JVM 内存模型</h2><h3 id="10-1-1-运行时数据区"><a href="#10-1-1-运行时数据区" class="headerlink" title="10.1.1 运行时数据区"></a>10.1.1 运行时数据区</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">┌─────────────────────────────────────────────┐</span><br><span class="line">│                   JVM 进程                   │</span><br><span class="line">│                                             │</span><br><span class="line">│  ┌────────────────────────────────────────┐ │</span><br><span class="line">│  │           线程私有（每个线程一份）        │ │</span><br><span class="line">│  │                                        │ │</span><br><span class="line">│  │  ┌──────────────┐  ┌──────────────┐   │ │</span><br><span class="line">│  │  │ 程序计数器    │  │ 虚拟机栈      │   │ │</span><br><span class="line">│  │  │ (PC Register) │  │ (VM Stack)   │   │ │</span><br><span class="line">│  │  └──────────────┘  └──────────────┘   │ │</span><br><span class="line">│  │  ┌──────────────┐                     │ │</span><br><span class="line">│  │  │ 本地方法栈    │                     │ │</span><br><span class="line">│  │  │ (Native Stack)│                     │ │</span><br><span class="line">│  │  └──────────────┘                     │ │</span><br><span class="line">│  └────────────────────────────────────────┘ │</span><br><span class="line">│                                             │</span><br><span class="line">│  ┌────────────────────────────────────────┐ │</span><br><span class="line">│  │           线程共享                       │ │</span><br><span class="line">│  │                                        │ │</span><br><span class="line">│  │  ┌──────────────────────────────────┐  │ │</span><br><span class="line">│  │  │           堆 (Heap)              │  │ │</span><br><span class="line">│  │  │  ┌─────────┐  ┌──────────────┐  │  │ │</span><br><span class="line">│  │  │  │ 新生代   │  │   老年代      │  │  │ │</span><br><span class="line">│  │  │  │Eden│S0│S1│  │  Old Gen     │  │  │ │</span><br><span class="line">│  │  │  └─────────┘  └──────────────┘  │  │ │</span><br><span class="line">│  │  └──────────────────────────────────┘  │ │</span><br><span class="line">│  │                                        │ │</span><br><span class="line">│  │  ┌──────────────────────────────────┐  │ │</span><br><span class="line">│  │  │   方法区 / 元空间 (Metaspace)     │  │ │</span><br><span class="line">│  │  │   (类信息、常量池、静态变量)       │  │ │</span><br><span class="line">│  │  └──────────────────────────────────┘  │ │</span><br><span class="line">│  └────────────────────────────────────────┘ │</span><br><span class="line">└─────────────────────────────────────────────┘</span><br></pre></td></tr></table></figure>
+<h2 id="10-1-JVM-内存模型（运行时数据区）"><a href="#10-1-JVM-内存模型（运行时数据区）" class="headerlink" title="10.1 JVM 内存模型（运行时数据区）"></a>10.1 JVM 内存模型（运行时数据区）</h2><blockquote>
+<p><strong>概念辨析（面试必分清）：JVM 运行时数据区 vs JMM</strong><br>很多资料口语化地把 JVM 的内存分区称为“JVM 内存模型”，但面试中必须准确区分两者：</p>
+<ul>
+<li><strong>JVM 运行时数据区（JVM 内存结构）</strong>：指 JVM 进程在物理&#x2F;虚拟内存上的区域划分（堆、虚拟机栈、方法区&#x2F;元空间、程序计数器等），属于<strong>内存布局层面</strong>；</li>
+<li><strong>JMM（Java Memory Model，Java 内存模型）</strong>：指多线程并发编程中定义主内存、工作内存交互规范与 <code>happens-before</code> 规则的抽象模型，属于<strong>并发可见性与有序性规范层面</strong>（详见第九章 9.4）。</li>
+</ul>
+</blockquote>
+<h3 id="10-1-1-运行时数据区全景"><a href="#10-1-1-运行时数据区全景" class="headerlink" title="10.1.1 运行时数据区全景"></a>10.1.1 运行时数据区全景</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">┌─────────────────────────────────────────────────────────────┐</span><br><span class="line">│                         JVM 进程                             │</span><br><span class="line">│                                                             │</span><br><span class="line">│  ┌────────────────────────────────────────────────────────┐ │</span><br><span class="line">│  │                 线程私有（每个线程一份）                 │ │</span><br><span class="line">│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐ │ │</span><br><span class="line">│  │  │ 程序计数器    │  │ 虚拟机栈      │  │ 本地方法栈    │ │ │</span><br><span class="line">│  │  │ (PC Register) │  │ (VM Stack)   │  │ (Native Stack)│ │ │</span><br><span class="line">│  │  └──────────────┘  └──────────────┘  └──────────────┘ │ │</span><br><span class="line">│  └────────────────────────────────────────────────────────┘ │</span><br><span class="line">│                                                             │</span><br><span class="line">│  ┌────────────────────────────────────────────────────────┐ │</span><br><span class="line">│  │                      线程共享                           │ │</span><br><span class="line">│  │  ┌──────────────────────────────────────────────────┐  │ │</span><br><span class="line">│  │  │                   堆 (Heap)                       │  │ │</span><br><span class="line">│  │  │  ┌───────────────┐  ┌─────────────────────────┐  │  │ │</span><br><span class="line">│  │  │  │ 新生代         │  │ 老年代 (Old Gen)         │  │  │ │</span><br><span class="line">│  │  │  │ Eden │ S0 │ S1│  │ 对象实例、静态变量、       │  │  │ │</span><br><span class="line">│  │  │  └───────────────┘  │ 字符串常量池 (JDK 7+)     │  │  │ │</span><br><span class="line">│  │  │                     └─────────────────────────┘  │  │ │</span><br><span class="line">│  │  └──────────────────────────────────────────────────┘  │ │</span><br><span class="line">│  └────────────────────────────────────────────────────────┘ │</span><br><span class="line">│                                                             │</span><br><span class="line">│  ┌────────────────────────────────────────────────────────┐ │</span><br><span class="line">│  │                堆外 / 本地内存 (Native Memory)          │ │</span><br><span class="line">│  │  ┌──────────────────────┐  ┌────────────────────────┐  │ │</span><br><span class="line">│  │  │ 元空间 (Metaspace)    │  │ 代码缓存 (CodeCache)    │  │ │</span><br><span class="line">│  │  │ 类元数据、运行时常量池 │  │ JIT 编译后的本地机器码  │  │ │</span><br><span class="line">│  │  └──────────────────────┘  └────────────────────────┘  │ │</span><br><span class="line">│  │  ┌──────────────────────────────────────────────────┐  │ │</span><br><span class="line">│  │  │ 直接内存 (Direct Memory，NIO DirectByteBuffer)    │  │ │</span><br><span class="line">│  │  └──────────────────────────────────────────────────┘  │ │</span><br><span class="line">│  └────────────────────────────────────────────────────────┘ │</span><br><span class="line">└─────────────────────────────────────────────────────────────┘</span><br></pre></td></tr></table></figure>
 
 <h3 id="10-1-2-各区域详解"><a href="#10-1-2-各区域详解" class="headerlink" title="10.1.2 各区域详解"></a>10.1.2 各区域详解</h3><p><strong>程序计数器（PC Register）</strong></p>
 <ul>
-<li>线程私有，当前执行的字节码指令的地址</li>
-<li>唯一不会 OOM 的区域</li>
-<li>如果执行的是 native 方法，计数器值为空（Undefined）</li>
+<li>线程私有，记录当前线程正在执行的字节码指令地址</li>
+<li>JVM 规范中唯一不会抛出 <code>OutOfMemoryError</code> 的区域</li>
+<li>执行 <code>native</code> 本地方法时，计数器值为空（Undefined）</li>
 </ul>
 <p><strong>虚拟机栈（VM Stack）</strong></p>
 <ul>
-<li>线程私有，每个方法调用创建一个栈帧</li>
-<li>栈帧包含：局部变量表、操作数栈、动态链接、方法返回地址</li>
-<li>栈深度超限 → StackOverflowError（如递归太深）</li>
-<li>栈动态扩展失败 → OutOfMemoryError</li>
+<li>线程私有，每个方法调用对应压入一个栈帧（包含：局部变量表、操作数栈、动态链接、方法返回地址）</li>
+<li>栈深度超限（如无限递归）→ 抛出 <code>StackOverflowError</code></li>
+<li><strong>HotSpot 细节</strong>：虽然《JVM 规范》允许虚拟机栈动态扩展失败时抛出 OOM，但 <strong>HotSpot 不支持单个线程栈的动态扩展</strong>；在 HotSpot 中单线程栈溢出只会抛 <code>StackOverflowError</code>，只有在<strong>创建新线程申请栈内存失败</strong>时才会抛出 <code>OutOfMemoryError: unable to create native thread</code></li>
 </ul>
 <p><strong>本地方法栈（Native Method Stack）</strong></p>
 <ul>
-<li>与虚拟机栈类似，但为 native 方法服务</li>
-<li>HotSpot 中本地方法栈和虚拟机栈合二为一</li>
+<li>与虚拟机栈作用类似，但为 <code>native</code> 方法服务</li>
+<li>HotSpot 虚拟机中将本地方法栈与虚拟机栈合二为一</li>
 </ul>
 <p><strong>堆（Heap）</strong></p>
 <ul>
-<li>线程共享，对象实例和数组都在堆上分配</li>
-<li>GC 管理的主要区域</li>
-<li>物理上可以不连续，逻辑上连续</li>
+<li>线程共享，几乎所有对象实例与数组都在堆上分配，是 GC 管理的核心区域</li>
+<li><strong>重要归属</strong>：从 <strong>JDK 7 起，静态变量（随 <code>java.lang.Class</code> 对象存放）与字符串常量池（StringTable）已从永久代移至堆中</strong></li>
+<li>物理上可以不连续，逻辑上连续，可通过 <code>-Xms</code> &#x2F; <code>-Xmx</code> 控制初始与最大堆大小</li>
 </ul>
-<p><strong>方法区 &#x2F; 元空间（Metaspace）</strong></p>
+<p><strong>方法区 &#x2F; 元空间（Metaspace）与 CodeCache</strong></p>
 <ul>
-<li>JDK 7 及之前：永久代（PermGen），使用 JVM 堆内存，有 <code>PermSize</code> 限制</li>
-<li>JDK 8+：元空间（Metaspace），使用本地内存（OS 内存），默认不限大小</li>
-<li>存储：类信息、常量池、静态变量、即时编译器编译后的代码</li>
+<li><strong>JDK 7 及之前</strong>：方法区由**永久代（PermGen）**实现，属于 JVM 进程管理的独立内存区（<strong>独立于 <code>-Xmx</code> 控制的 Java 堆</strong>，通过 <code>-XX:PermSize</code> &#x2F; <code>-XX:MaxPermSize</code> 配置）</li>
+<li><strong>JDK 8+</strong>：永久代被移除，改由使用操作系统本地内存的**元空间（Metaspace）**实现，主要存储类元数据（<code>InstanceKlass</code>）、运行时常量池（非字符串字面量部分）等</li>
+<li><strong>CodeCache（代码缓存区）</strong>：JIT 即时编译器编译后的<strong>本地机器码独立存放在堆外 CodeCache 中</strong>（可通过 <code>-XX:ReservedCodeCacheSize</code> 调整），而非存放在元空间或堆中</li>
+</ul>
+<p><strong>直接内存（Direct Memory &#x2F; 堆外内存）</strong></p>
+<ul>
+<li>不属于《JVM 规范》定义的运行时数据区，而是通过 NIO 的 <code>ByteBuffer.allocateDirect()</code>（底层调用 <code>Unsafe.allocateMemory()</code>）直接在操作系统本地内存中分配的区域</li>
+<li><strong>优势</strong>：避免数据在 Java 堆和 Native 堆之间来回拷贝（零拷贝基础，Netty 等高性能网络框架重度依赖）</li>
+<li><strong>回收与限制</strong>：默认上限约等于 <code>-Xmx</code>，可通过 <code>-XX:MaxDirectMemorySize</code> 显式限制；由关联 <code>DirectByteBuffer</code> 的 <code>Cleaner</code>（基于虚引用）在 GC 时触发释放，若申请超限会抛出 <code>OutOfMemoryError: Direct buffer memory</code></li>
 </ul>
 <blockquote>
 <p><strong>面试考点：JDK 8 为什么用元空间替代永久代？</strong></p>
 <ol>
-<li>永久代大小固定，容易 OOM（<code>PermGen space</code>）</li>
-<li>字符串常量池在 JDK 7 已移到堆中，永久代意义不大</li>
-<li>元空间使用本地内存，默认可以动态扩展，减少 OOM 风险</li>
-<li>方便 HotSpot 与 JRockit 代码合并（JRockit 没有永久代）</li>
+<li>永久代大小固定且受限于独立配置，类动态生成多（如反射&#x2F;代理）时极易发生 <code>PermGen space</code> OOM；</li>
+<li>字符串常量池与静态变量在 JDK 7 就已移入堆中，永久代拆分意义不大；</li>
+<li>元空间使用本地内存，默认可按需动态扩展（生产仍建议通过 <code>-XX:MaxMetaspaceSize</code> 设上限防止耗尽宿主机内存）；</li>
+<li>方便 HotSpot 与 JRockit（原本无永久代）代码库合并。</li>
 </ol>
 </blockquote>
 <hr>
 <h2 id="10-2-垃圾回收算法"><a href="#10-2-垃圾回收算法" class="headerlink" title="10.2 垃圾回收算法"></a>10.2 垃圾回收算法</h2><h3 id="10-2-1-对象存活判定"><a href="#10-2-1-对象存活判定" class="headerlink" title="10.2.1 对象存活判定"></a>10.2.1 对象存活判定</h3><p><strong>引用计数法：</strong></p>
 <ul>
-<li>每个对象维护一个引用计数器</li>
-<li>引用 +1，失效 -1</li>
-<li>缺点：无法解决循环引用</li>
-<li>JVM 不使用此方案</li>
+<li>每个对象维护引用计数器，被引用 +1，失效 -1</li>
+<li>致命缺点：无法解决对象间循环引用问题，HotSpot JVM 不采用</li>
 </ul>
 <p><strong>可达性分析（GC Roots）：</strong></p>
 <ul>
-<li>从 GC Roots 出发，沿引用链遍历，不可达的对象即为垃圾</li>
-<li>GC Roots 包括：<ul>
-<li>虚拟机栈中引用的对象（局部变量）</li>
-<li>方法区中静态变量引用的对象</li>
-<li>方法区中常量引用的对象</li>
-<li>本地方法栈中 JNI 引用的对象</li>
-<li>synchronized 锁持有的对象</li>
+<li>从一系列 GC Roots 根对象出发，沿引用链向下遍历，不可达的对象判定为可回收垃圾</li>
+<li>常见 GC Roots：<ul>
+<li>虚拟机栈帧局部变量表中引用的对象</li>
+<li>方法区中类静态属性引用的对象（静态变量本身位于堆中，作为类根引用遍历）</li>
+<li>方法区中常量引用的对象（如字符串常量池引用）</li>
+<li>本地方法栈 JNI（Native 方法）引用的对象</li>
+<li>被 <code>synchronized</code> 同步锁持有的对象</li>
+<li>JVM 内部引用（如基本类型 <code>Class</code> 对象、常驻异常对象、系统类加载器）</li>
 </ul>
 </li>
 </ul>
@@ -319,268 +330,330 @@
 <thead>
 <tr>
 <th>引用类型</th>
-<th>GC 时回收</th>
-<th>用途</th>
+<th>GC 时回收时机</th>
+<th>典型用途</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>强引用 <code>Object o = new Object()</code></td>
-<td>不回收</td>
-<td>普通使用</td>
+<td>宁抛 OOM 也不回收</td>
+<td>普通对象引用</td>
 </tr>
 <tr>
 <td>软引用 <code>SoftReference</code></td>
-<td>内存不足时回收</td>
-<td>缓存（如图片缓存）</td>
+<td>内存不足（将发生 OOM 前）回收</td>
+<td>内存敏感型缓存</td>
 </tr>
 <tr>
 <td>弱引用 <code>WeakReference</code></td>
-<td>下次 GC 时回收</td>
-<td>ThreadLocalMap 的 key</td>
+<td>只要发生 GC 无论内存是否充足均回收</td>
+<td><code>ThreadLocalMap</code> 的 key、<code>WeakHashMap</code></td>
 </tr>
 <tr>
 <td>虚引用 <code>PhantomReference</code></td>
-<td>随时回收</td>
-<td>跟踪对象被 GC 的状态</td>
+<td>随时可回收，无法通过 <code>get()</code> 获取对象</td>
+<td>配合 <code>ReferenceQueue</code> 追踪回收并清理堆外资源（如 <code>Cleaner</code>）</td>
 </tr>
 </tbody></table>
 <h3 id="10-2-3-垃圾回收算法"><a href="#10-2-3-垃圾回收算法" class="headerlink" title="10.2.3 垃圾回收算法"></a>10.2.3 垃圾回收算法</h3><p><strong>标记-清除（Mark-Sweep）</strong></p>
 <ul>
-<li>标记可回收对象，然后清除</li>
-<li>缺点：产生内存碎片</li>
-<li>适用：老年代（对象存活率高）</li>
+<li>标记所有存活或待回收对象，然后统一清除</li>
+<li>缺点：产生大量不连续内存碎片，大对象分配易提前触发 Full GC</li>
 </ul>
 <p><strong>标记-复制（Copying）</strong></p>
 <ul>
-<li>将存活对象复制到另一块内存，然后清空原区域</li>
-<li>优点：无碎片</li>
-<li>缺点：空间浪费（可用内存减半）</li>
-<li>适用：新生代（Eden:S0:S1 &#x3D; 8:1:1，实际可用 90%）</li>
+<li>将存活对象复制到另一块空闲区域，然后整块清空原区域</li>
+<li>优点：无内存碎片，分配高效；缺点：可用空间有折损</li>
+<li>适用：新生代（对象朝生夕死，默认 <code>Eden:S0:S1 = 8:1:1</code>，单次可用空间占新生代 90%）</li>
 </ul>
 <p><strong>标记-整理（Mark-Compact）</strong></p>
 <ul>
-<li>标记存活对象，然后向一端移动，清理边界外内存</li>
-<li>优点：无碎片</li>
-<li>缺点：移动对象开销大</li>
+<li>标记存活对象后向内存一端紧凑移动，直接清理边界外内存</li>
+<li>优点：无碎片；缺点：需移动存活对象并更新所有引用指针，STW 停顿开销较大</li>
 <li>适用：老年代</li>
 </ul>
-<p><strong>分代收集</strong></p>
+<p><strong>分代收集理论</strong></p>
 <ul>
-<li>新生代（Young Gen）：对象存活率低，用复制算法</li>
-<li>老年代（Old Gen）：对象存活率高，用标记-清除或标记-整理</li>
+<li>基于弱分代假说与强分代假说，新生代（存活率低）采用标记-复制算法，老年代（存活率高）采用标记-清除或标记-整理算法。</li>
 </ul>
 <hr>
-<h2 id="10-3-垃圾收集器"><a href="#10-3-垃圾收集器" class="headerlink" title="10.3 垃圾收集器"></a>10.3 垃圾收集器</h2><h3 id="10-3-1-收集器全景图"><a href="#10-3-1-收集器全景图" class="headerlink" title="10.3.1 收集器全景图"></a>10.3.1 收集器全景图</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">新生代                    老年代</span><br><span class="line">Serial ──────────────→ Serial Old</span><br><span class="line">ParNew ──────────────→ CMS / Serial Old</span><br><span class="line">Parallel Scavenge ───→ Parallel Old / Serial Old</span><br><span class="line"></span><br><span class="line">G1（整堆收集）</span><br><span class="line">ZGC（低延迟）</span><br><span class="line">Shenandoah（低延迟）</span><br></pre></td></tr></table></figure>
+<h2 id="10-3-垃圾收集器"><a href="#10-3-垃圾收集器" class="headerlink" title="10.3 垃圾收集器"></a>10.3 垃圾收集器</h2><h3 id="10-3-1-收集器全景图"><a href="#10-3-1-收集器全景图" class="headerlink" title="10.3.1 收集器全景图"></a>10.3.1 收集器全景图</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">新生代                        老年代</span><br><span class="line">Serial ──────────────────→ Serial Old</span><br><span class="line">ParNew ──────────────────→ CMS（JDK 9 废弃，JDK 14 移除）/ Serial Old</span><br><span class="line">Parallel Scavenge ───────→ Parallel Old / Serial Old</span><br><span class="line"></span><br><span class="line">整堆 / 现代低延迟收集器：</span><br><span class="line">G1（JDK 9+ 默认）</span><br><span class="line">ZGC（超低延迟，JDK 21 分代 ZGC / JDK 23 默认 / JDK 24 移除非分代）</span><br><span class="line">Shenandoah（超低延迟，并发整理，OpenJDK 支持）</span><br></pre></td></tr></table></figure>
 
 <h3 id="10-3-2-Serial-Serial-Old"><a href="#10-3-2-Serial-Serial-Old" class="headerlink" title="10.3.2 Serial &#x2F; Serial Old"></a>10.3.2 Serial &#x2F; Serial Old</h3><ul>
-<li>单线程，STW（Stop-The-World）</li>
-<li>简单高效，适合客户端程序</li>
-<li>新生代用复制算法，老年代用标记-整理</li>
+<li>单线程收集，全程 STW（Stop-The-World）</li>
+<li>简单高效、内存占用极低，适合客户端或单核&#x2F;极小内存容器环境</li>
+<li>新生代采用标记-复制，老年代采用标记-整理</li>
 </ul>
-<h3 id="10-3-3-Parallel-Scavenge-Parallel-Old（JDK-8-默认）"><a href="#10-3-3-Parallel-Scavenge-Parallel-Old（JDK-8-默认）" class="headerlink" title="10.3.3 Parallel Scavenge &#x2F; Parallel Old（JDK 8 默认）"></a>10.3.3 Parallel Scavenge &#x2F; Parallel Old（JDK 8 默认）</h3><ul>
-<li>多线程并行收集，关注吞吐量</li>
-<li>吞吐量 &#x3D; 运行用户代码时间 &#x2F; (运行用户代码时间 + GC 时间)</li>
-<li>适合后台计算密集型任务</li>
-<li><code>-XX:MaxGCPauseMillis</code> 控制最大停顿时间</li>
-<li><code>-XX:GCTimeRatio</code> 控制吞吐量</li>
+<h3 id="10-3-3-ParNew"><a href="#10-3-3-ParNew" class="headerlink" title="10.3.3 ParNew"></a>10.3.3 ParNew</h3><ul>
+<li><code>Serial</code> 收集器的<strong>多线程并行版本</strong>，作用于新生代，采用标记-复制算法（仍需 STW）</li>
+<li><strong>历史核心定位</strong>：在多核 CPU 上比 Serial 更高效，且是<strong>除 Serial 外唯一能与 CMS 收集器配合工作的新生代收集器</strong>（随着 CMS 在 JDK 14 被移除，ParNew 实际退出主流舞台）</li>
 </ul>
-<h3 id="10-3-4-CMS（Concurrent-Mark-Sweep）"><a href="#10-3-4-CMS（Concurrent-Mark-Sweep）" class="headerlink" title="10.3.4 CMS（Concurrent Mark Sweep）"></a>10.3.4 CMS（Concurrent Mark Sweep）</h3><ul>
-<li>关注低停顿，老年代收集器</li>
-<li>四个阶段：<ol>
-<li><strong>初始标记</strong>（STW）：标记 GC Roots 直接关联的对象，速度快</li>
-<li><strong>并发标记</strong>：从 GC Roots 出发遍历整个引用链，与用户线程并发</li>
-<li><strong>重新标记</strong>（STW）：修正并发标记期间变动的引用</li>
-<li><strong>并发清除</strong>：清除不可达对象，与用户线程并发</li>
+<h3 id="10-3-4-Parallel-Scavenge-Parallel-Old（JDK-8-默认）"><a href="#10-3-4-Parallel-Scavenge-Parallel-Old（JDK-8-默认）" class="headerlink" title="10.3.4 Parallel Scavenge &#x2F; Parallel Old（JDK 8 默认）"></a>10.3.4 Parallel Scavenge &#x2F; Parallel Old（JDK 8 默认）</h3><ul>
+<li>多线程并行收集，核心目标是<strong>高吞吐量</strong></li>
+<li>吞吐量 &#x3D; <code>运行用户代码时间 / (运行用户代码时间 + GC 耗时)</code></li>
+<li>适合后台离线计算、批处理等对单次停顿不敏感的场景</li>
+<li>关键参数：<code>-XX:MaxGCPauseMillis</code>（最大停顿目标）、<code>-XX:GCTimeRatio</code>（吞吐量占比）、<code>-XX:+UseAdaptiveSizePolicy</code>（自适应调节）</li>
+</ul>
+<h3 id="10-3-5-CMS（Concurrent-Mark-Sweep）"><a href="#10-3-5-CMS（Concurrent-Mark-Sweep）" class="headerlink" title="10.3.5 CMS（Concurrent Mark Sweep）"></a>10.3.5 CMS（Concurrent Mark Sweep）</h3><ul>
+<li>面向低停顿的老年代并发收集器（标记-清除算法）</li>
+<li>四个核心阶段：<ol>
+<li><strong>初始标记（STW）</strong>：仅标记 GC Roots 直接关联对象，耗时极短</li>
+<li><strong>并发标记</strong>：沿引用链遍历整张对象图，与用户线程并发执行</li>
+<li><strong>重新标记（STW）</strong>：修正并发标记期间因用户线程修改产生的引用变动（增量更新）</li>
+<li><strong>并发清除</strong>：清除不可达对象，与用户线程并发执行</li>
 </ol>
 </li>
-<li>缺点：CPU 敏感、浮动垃圾、内存碎片（标记-清除）</li>
-<li>JDK 14 被移除</li>
+<li><strong>缺点</strong>：对 CPU 资源敏感；并发阶段会产生<strong>浮动垃圾</strong>（若老年代预留空间不足触发 <code>Concurrent Mode Failure</code>，会退化为单线程 <code>Serial Old</code> Full GC）；基于标记-清除会产生<strong>内存碎片</strong></li>
+<li><strong>版本状态</strong>：<strong>JDK 9 废弃（JEP 291），JDK 14 正式移除（JEP 363）</strong></li>
 </ul>
-<h3 id="10-3-5-G1（Garbage-First）（JDK-9-默认）"><a href="#10-3-5-G1（Garbage-First）（JDK-9-默认）" class="headerlink" title="10.3.5 G1（Garbage-First）（JDK 9+ 默认）"></a>10.3.5 G1（Garbage-First）（JDK 9+ 默认）</h3><ul>
-<li>整堆收集器，兼顾吞吐量和低停顿</li>
-<li>将堆划分为多个等大的 Region（1~32MB）</li>
-<li>每个 Region 可以是 Eden、Survivor、Old 或 Humongous（大对象）</li>
-<li>四个阶段：<ol>
-<li><strong>初始标记</strong>（STW）：标记 GC Roots 直接关联的对象</li>
-<li><strong>并发标记</strong>：遍历引用链</li>
-<li><strong>最终标记</strong>（STW）：处理并发标记遗留的 SATB 记录</li>
-<li><strong>筛选回收</strong>（STW）：对每个 Region 的回收价值排序，优先回收价值最大的 Region</li>
+<h3 id="10-3-6-G1（Garbage-First，JDK-9-默认）"><a href="#10-3-6-G1（Garbage-First，JDK-9-默认）" class="headerlink" title="10.3.6 G1（Garbage-First，JDK 9+ 默认）"></a>10.3.6 G1（Garbage-First，JDK 9+ 默认）</h3><ul>
+<li>整堆收集器，逻辑分代、物理分区，兼顾吞吐量与可预测低停顿（<code>-XX:MaxGCPauseMillis=200</code>）</li>
+<li>将整个 Java 堆划分为多个等大的 <strong>Region</strong>：传统大小为 <code>1MB ~ 32MB</code>（2 的幂次），<strong>JDK 18+ 已将大堆场景下的 Region 上限提升至 <code>512MB</code></strong>，大幅降低超大对象触发 Humongous 分配的概率</li>
+<li>每个 Region 动态扮演 <code>Eden</code>、<code>Survivor</code>、<code>Old</code> 或 <code>Humongous</code>（对象大小超过单个 Region 容量 50% 时分配）</li>
+<li><strong>三种 GC 活动明确区分</strong>：<ol>
+<li><strong>Young GC</strong>：仅回收新生代（Eden + Survivor）Region，多线程并行 STW 复制</li>
+<li><strong>Mixed GC</strong>：老年代占比达到阈值（IHOP）后先触发并发标记周期（初始标记 STW → 并发标记 → 最终标记 STW 处理 SATB → 清理），随后按回收价值排序优先回收所有新生代 Region + 部分高收益老年代 Region（多线程复制整理，STW）</li>
+<li><strong>Full GC</strong>：对象分配速率远超回收速率导致晋升&#x2F;疏散失败（Evacuation Failure）时退化触发，整堆标记-整理（JDK 10+ 改为多线程并行 Full GC，仍停顿较长，线上应尽量避免）</li>
 </ol>
 </li>
-<li>可预测的停顿时间：<code>-XX:MaxGCPauseMillis=200</code>（默认 200ms）</li>
-<li>适用：大堆（6GB+）、低延迟要求</li>
 </ul>
-<h3 id="10-3-6-ZGC（JDK-11-，JDK-15-正式）"><a href="#10-3-6-ZGC（JDK-11-，JDK-15-正式）" class="headerlink" title="10.3.6 ZGC（JDK 11+，JDK 15 正式）"></a>10.3.6 ZGC（JDK 11+，JDK 15 正式）</h3><ul>
-<li>超低延迟（停顿时间 &lt; 1ms，不随堆大小增长）</li>
-<li>使用染色指针（Colored Pointer）和读屏障（Load Barrier）</li>
-<li>支持 TB 级堆</li>
-<li>不分代（JDK 21 引入分代 ZGC）</li>
-<li>适合超大堆、对延迟极其敏感的场景</li>
+<h3 id="10-3-7-ZGC"><a href="#10-3-7-ZGC" class="headerlink" title="10.3.7 ZGC"></a>10.3.7 ZGC</h3><ul>
+<li>Oracle 主导的超低延迟整堆并发收集器（支持从几百 MB 到 16TB 级超大堆）</li>
+<li>核心技术：<strong>染色指针（Colored Pointers）</strong> + <strong>读屏障（Load Barrier）</strong>，实现并发标记、并发转移、并发重定位，几乎全程不 STW</li>
+<li><strong>演进里程碑</strong>：<ul>
+<li>JDK 11 实验引入，JDK 15 正式生产可用；</li>
+<li><strong>JDK 16+（JEP 376 并发线程栈处理）</strong>：最大停顿时间压低至 <strong><code>&lt; 1ms</code></strong>（亚毫秒级），且停顿不随堆大小线性增长；</li>
+<li><strong>JDK 21（JEP 439）</strong>：正式引入<strong>分代 ZGC</strong>（<code>-XX:+UseZGC -XX:+ZGenerational</code>），大幅降低高分配速率下的内存与 CPU 开销；</li>
+<li><strong>JDK 23（JEP 474）</strong>：分代 ZGC 成为<strong>默认模式</strong>；</li>
+<li><strong>JDK 24（JEP 490）</strong>：正式<strong>移除非分代 ZGC 模式</strong>。</li>
 </ul>
-<table>
+</li>
+</ul>
+<h3 id="10-3-8-Shenandoah"><a href="#10-3-8-Shenandoah" class="headerlink" title="10.3.8 Shenandoah"></a>10.3.8 Shenandoah</h3><ul>
+<li>Red Hat 主导的超低延迟整堆并发收集器（OpenJDK 12 实验引入，JDK 15 正式转正；注：Oracle JDK 未内置，Temurin&#x2F;Corretto&#x2F;Red Hat OpenJDK 等发行版可用）</li>
+<li>同样基于 Region 布局，与 G1 最大的本质区别在于它实现了<strong>并发整理&#x2F;疏散（Concurrent Evacuation）</strong>——通过**读屏障（Load Reference Barrier，JDK 13+ 替代早期 Brooks Forwarding Pointer）**保证用户线程与 GC 并发移动对象时访问到最新副本</li>
+<li>停顿时间与堆大小无关（通常亚毫秒至数毫秒级）；因为不依赖染色指针，支持 32 位 JVM 与压缩对象指针（Compressed OOPs）</li>
+</ul>
+<h3 id="10-3-9-七大垃圾收集器汇总对比"><a href="#10-3-9-七大垃圾收集器汇总对比" class="headerlink" title="10.3.9 七大垃圾收集器汇总对比"></a>10.3.9 七大垃圾收集器汇总对比</h3><table>
 <thead>
 <tr>
 <th>收集器</th>
-<th>区域</th>
-<th>算法</th>
-<th>特点</th>
-<th>适用场景</th>
+<th>作用区域</th>
+<th>核心算法</th>
+<th>关键特点</th>
+<th>版本与适用场景</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Serial</td>
+<td><strong>Serial</strong></td>
 <td>新生代</td>
-<td>复制</td>
-<td>单线程 STW</td>
-<td>客户端</td>
+<td>标记-复制</td>
+<td>单线程 STW，开销极小</td>
+<td>客户端、单核极小堆</td>
 </tr>
 <tr>
-<td>Parallel</td>
+<td><strong>ParNew</strong></td>
 <td>新生代</td>
-<td>复制</td>
-<td>多线程吞吐优先</td>
-<td>后台计算</td>
+<td>标记-复制</td>
+<td>多线程并行 STW，曾专配 CMS</td>
+<td>多核新生代（随 CMS 移除淡出）</td>
 </tr>
 <tr>
-<td>CMS</td>
+<td><strong>Parallel Scavenge&#x2F;Old</strong></td>
+<td>新生代&#x2F;老年代</td>
+<td>复制 &#x2F; 标记-整理</td>
+<td>多线程并行，吞吐量优先</td>
+<td>JDK 8 默认；后台计算&#x2F;批处理</td>
+</tr>
+<tr>
+<td><strong>CMS</strong></td>
 <td>老年代</td>
 <td>标记-清除</td>
-<td>低停顿（已废弃）</td>
-<td>互联网应用</td>
+<td>并发低停顿、有碎片与浮动垃圾</td>
+<td><strong>JDK 9 废弃，JDK 14 移除</strong></td>
 </tr>
 <tr>
-<td>G1</td>
-<td>整堆</td>
-<td>分 Region</td>
-<td>兼顾吞吐和延迟</td>
-<td>大堆通用</td>
+<td><strong>G1</strong></td>
+<td>整堆（分 Region）</td>
+<td>局部复制（全局标记-整理）</td>
+<td>可预测停顿，JDK 18+ Region 上限 512MB</td>
+<td>JDK 9+ 默认；大堆通用首选</td>
 </tr>
 <tr>
-<td>ZGC</td>
+<td><strong>ZGC</strong></td>
 <td>整堆</td>
-<td>染色指针</td>
-<td>超低延迟</td>
-<td>超大堆</td>
+<td>染色指针 + 读屏障并发整理</td>
+<td>JDK 16+ <code>&lt; 1ms</code> 停顿，JDK 21 分代&#x2F;23 默认&#x2F;24 仅分代</td>
+<td>超大堆、极低延迟在线业务</td>
+</tr>
+<tr>
+<td><strong>Shenandoah</strong></td>
+<td>整堆（分 Region）</td>
+<td>读屏障并发整理</td>
+<td>并发疏散，停顿与堆大小无关，不依赖染色指针</td>
+<td>OpenJDK 低延迟业务</td>
 </tr>
 </tbody></table>
 <hr>
-<h2 id="10-4-类加载机制与双亲委派模型"><a href="#10-4-类加载机制与双亲委派模型" class="headerlink" title="10.4 类加载机制与双亲委派模型"></a>10.4 类加载机制与双亲委派模型</h2><h3 id="10-4-1-类的生命周期"><a href="#10-4-1-类的生命周期" class="headerlink" title="10.4.1 类的生命周期"></a>10.4.1 类的生命周期</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">加载 → 验证 → 准备 → 解析 → 初始化 → 使用 → 卸载</span><br><span class="line">  └────── 连接 ──────┘</span><br></pre></td></tr></table></figure>
+<h2 id="10-4-类加载机制与双亲委派模型"><a href="#10-4-类加载机制与双亲委派模型" class="headerlink" title="10.4 类加载机制与双亲委派模型"></a>10.4 类加载机制与双亲委派模型</h2><h3 id="10-4-1-类的生命周期"><a href="#10-4-1-类的生命周期" class="headerlink" title="10.4.1 类的生命周期"></a>10.4.1 类的生命周期</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">加载 ─→ 验证 ─→ 准备 ─→ 解析 ─→ 初始化 ─→ 使用 ─→ 卸载</span><br><span class="line">        └────── 连接 ──────┘</span><br></pre></td></tr></table></figure>
 
 <ul>
-<li><strong>加载</strong>：通过类的全限定名获取字节流 → 转化为方法区的运行时数据结构 → 生成 Class 对象</li>
-<li><strong>验证</strong>：文件格式、元数据、字节码、符号引用验证</li>
-<li><strong>准备</strong>：为类的静态变量分配内存并设置零值（<code>static int a = 10</code> 此时 a &#x3D; 0，不是 10）</li>
-<li><strong>解析</strong>：将符号引用替换为直接引用</li>
-<li><strong>初始化</strong>：执行 <code>&lt;clinit&gt;()</code> 方法（static 块和 static 变量赋值）</li>
+<li><strong>加载</strong>：通过类全限定名获取字节流 → 转化为方法区&#x2F;元空间运行时数据结构 → 在堆中生成 <code>Class</code> 对象</li>
+<li><strong>验证</strong>：文件格式、元数据、字节码、符号引用四重校验</li>
+<li><strong>准备</strong>：为类静态变量分配内存并设<strong>零值</strong>（如 <code>static int a = 10</code> 此时 <code>a = 0</code>；<strong>特例：<code>static final</code> 修饰的编译期常量</strong>，如 <code>static final int MAX = 100</code>，因字节码带有 <code>ConstantValue</code> 属性，在准备阶段即直接赋值为 <code>100</code>）</li>
+<li><strong>解析</strong>：将常量池中的符号引用替换为直接引用</li>
+<li><strong>初始化</strong>：执行类构造器 <code>&lt;clinit&gt;()</code>（按源码顺序执行 <code>static</code> 变量显式赋值与静态代码块）</li>
 </ul>
-<h3 id="10-4-2-双亲委派模型"><a href="#10-4-2-双亲委派模型" class="headerlink" title="10.4.2 双亲委派模型"></a>10.4.2 双亲委派模型</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">┌──────────────────┐</span><br><span class="line">│ Bootstrap ClassLoader │  ← 加载 rt.jar（String、Object等）</span><br><span class="line">│ （C++ 实现，无 Java 对象）│</span><br><span class="line">└────────┬─────────┘</span><br><span class="line">         │ 委派</span><br><span class="line">┌────────▼─────────┐</span><br><span class="line">│ Extension ClassLoader │  ← 加载 ext 目录（javax.*）</span><br><span class="line">└────────┬─────────┘</span><br><span class="line">         │ 委派</span><br><span class="line">┌────────▼─────────┐</span><br><span class="line">│ Application ClassLoader │  ← 加载 classpath（用户代码）</span><br><span class="line">└────────┬─────────┘</span><br><span class="line">         │ 委派</span><br><span class="line">┌────────▼─────────┐</span><br><span class="line">│ Custom ClassLoader │  ← 自定义加载器</span><br><span class="line">└──────────────────┘</span><br></pre></td></tr></table></figure>
+<h3 id="10-4-2-双亲委派模型（含-JDK-9-模块化演进）"><a href="#10-4-2-双亲委派模型（含-JDK-9-模块化演进）" class="headerlink" title="10.4.2 双亲委派模型（含 JDK 9+ 模块化演进）"></a>10.4.2 双亲委派模型（含 JDK 9+ 模块化演进）</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">┌────────────────────────────────────────────┐</span><br><span class="line">│       Bootstrap ClassLoader（启动类加载器）  │ ← C++ 实现，JDK 8 加载 rt.jar，</span><br><span class="line">│       （Java 层获取返回 null）               │   JDK 9+ 加载 java.base 等核心模块</span><br><span class="line">└─────────────────────┬──────────────────────┘</span><br><span class="line">                      │ 委派</span><br><span class="line">┌─────────────────────▼──────────────────────┐</span><br><span class="line">│  Extension ClassLoader（JDK 8：lib/ext）    │ ← JDK 9+ 模块化移除 rt.jar 与 ext，</span><br><span class="line">│  Platform ClassLoader （JDK 9+：平台模块）   │   改由 Platform ClassLoader 替代</span><br><span class="line">└─────────────────────┬──────────────────────┘</span><br><span class="line">                      │ 委派</span><br><span class="line">┌─────────────────────▼──────────────────────┐</span><br><span class="line">│  Application ClassLoader（应用类加载器）     │ ← 加载 classpath / modulepath 用户代码</span><br><span class="line">└─────────────────────┬──────────────────────┘</span><br><span class="line">                      │ 委派</span><br><span class="line">┌─────────────────────▼──────────────────────┐</span><br><span class="line">│  Custom ClassLoader（自定义类加载器）        │ ← 业务热部署、加密类加载、隔离插件</span><br><span class="line">└────────────────────────────────────────────┘</span><br></pre></td></tr></table></figure>
 
-<p><strong>工作流程：</strong></p>
-<ol>
-<li>子加载器先检查类是否已加载</li>
-<li>未加载则委托给父加载器</li>
-<li>父加载器无法加载时，子加载器才自己加载</li>
+<blockquote>
+<p><strong>常见误区纠正</strong>：并非所有 <code>javax.*</code> 都由 <code>Extension ClassLoader</code> 加载！例如 <code>javax.sql.*</code>、<code>javax.xml.*</code> 等核心扩展在 JDK 8 时期就已经打包在 <code>rt.jar</code> 中由 <code>Bootstrap ClassLoader</code> 加载；JDK 8 的 <code>Extension ClassLoader</code> 负责 <code>$JAVA_HOME/jre/lib/ext</code> 目录，而在 **JDK 9+ 模块化（JPMS）**中 <code>rt.jar</code> 和 <code>ext</code> 目录已被彻底移除，取而代之的是按模块划分归属的 <code>Bootstrap</code> 与 <strong><code>Platform ClassLoader</code></strong>。</p>
+</blockquote>
+<p><strong>双亲委派的价值：</strong></p>
+<ul>
+<li><strong>安全性</strong>：防止用户自定义 <code>java.lang.String</code> 篡改替换 JDK 核心类</li>
+<li><strong>唯一性</strong>：避免同一个类在继承链中被重复加载</li>
+</ul>
+<h3 id="10-4-3-打破双亲委派的典型场景"><a href="#10-4-3-打破双亲委派的典型场景" class="headerlink" title="10.4.3 打破双亲委派的典型场景"></a>10.4.3 打破双亲委派的典型场景</h3><ol>
+<li><strong>JDBC &#x2F; JNDI（线程上下文类加载器 TCCL）</strong>：<code>DriverManager</code> 位于核心库由 Bootstrap 加载，需要加载厂商提供的数据库驱动实现（位于 classpath），因此借助 <code>Thread.currentThread().getContextClassLoader()</code>（默认 AppClassLoader）反向委派 SPI 加载。</li>
+<li><strong>Tomcat 类加载架构（多应用隔离）</strong>：</li>
 </ol>
-<p><strong>为什么要双亲委派？</strong></p>
-<ul>
-<li><strong>安全性</strong>：防止用户自定义 <code>java.lang.String</code> 替换核心类</li>
-<li><strong>唯一性</strong>：保证同一个类只被加载一次</li>
-</ul>
-<h3 id="10-4-3-打破双亲委派"><a href="#10-4-3-打破双亲委派" class="headerlink" title="10.4.3 打破双亲委派"></a>10.4.3 打破双亲委派</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 场景1：JNDI（线程上下文类加载器）</span></span><br><span class="line"><span class="comment">// 父加载器需要加载子加载器路径下的类（如 JDBC 驱动）</span></span><br><span class="line">Thread.currentThread().getContextClassLoader();</span><br><span class="line"></span><br><span class="line"><span class="comment">// 场景2：Tomcat（每个 Web 应用独立的类加载器）</span></span><br><span class="line"><span class="comment">// Common → Catalina → Shared → WebApp ClassLoader</span></span><br><span class="line"><span class="comment">// WebApp ClassLoader 优先自己加载，打破了&quot;先委派父加载器&quot;的规则</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 场景3：OSGi（网状类加载）</span></span><br><span class="line"><span class="comment">// 模块之间互相引用，不再是树形结构</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">                Common ClassLoader（Tomcat 与所有 WebApp 共享）</span><br><span class="line">                   ╱                                     ╲</span><br><span class="line">                  ╱                                       ╲</span><br><span class="line">   Catalina ClassLoader                           Shared ClassLoader</span><br><span class="line">（Tomcat 自身专用，对 WebApp 不可见）              （所有 WebApp 共享，对 Tomcat 不可见）</span><br><span class="line">                                                           │</span><br><span class="line">                                           ┌───────────────┴───────────────┐</span><br><span class="line">                                           ▼                               ▼</span><br><span class="line">                                 WebApp ClassLoader 1           WebApp ClassLoader 2</span><br><span class="line">                                 （应用 A 独立隔离）              （应用 B 独立隔离）</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>细节注意</strong>：<code>Catalina</code> 与 <code>Shared</code> 是 <code>Common</code> 下的<strong>兄弟节点</strong>（不是串行父子关系）。此外，<code>WebApp ClassLoader</code> 并非彻底抛弃委派——为了安全，它会<strong>先委派 Bootstrap &#x2F; Platform 加载 JDK 核心类</strong>，之后对业务应用类优先自行在 <code>WEB-INF/classes</code> 和 <code>WEB-INF/lib</code> 中加载，找不到再向上委派给 <code>Shared</code> → <code>Common</code>。</p>
+</blockquote>
+<ol start="3">
+<li><strong>OSGi &#x2F; 热部署框架</strong>：模块化网状类加载，实现模块级动态热插拔与版本共存。</li>
+</ol>
+<hr>
+<h2 id="10-5-自定义类加载器"><a href="#10-5-自定义类加载器" class="headerlink" title="10.5 自定义类加载器"></a>10.5 自定义类加载器</h2><h3 id="10-5-1-遵循双亲委派（重写-findClass）"><a href="#10-5-1-遵循双亲委派（重写-findClass）" class="headerlink" title="10.5.1 遵循双亲委派（重写 findClass）"></a>10.5.1 遵循双亲委派（重写 <code>findClass</code>）</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.io.File;</span><br><span class="line"><span class="keyword">import</span> java.io.IOException;</span><br><span class="line"><span class="keyword">import</span> java.nio.file.Files;</span><br><span class="line"><span class="keyword">import</span> java.nio.file.Path; <span class="comment">// 注：Path.of() 为 JDK 11+ API，JDK 8 请改用 Paths.get(path)</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">MyClassLoader</span> <span class="keyword">extends</span> <span class="title class_">ClassLoader</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> String classDir;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">MyClassLoader</span><span class="params">(String classDir)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.classDir = classDir;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">protected</span> Class&lt;?&gt; findClass(String name) <span class="keyword">throws</span> ClassNotFoundException &#123;</span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">            <span class="type">byte</span>[] data = loadClassBytes(name);</span><br><span class="line">            <span class="keyword">return</span> defineClass(name, data, <span class="number">0</span>, data.length);</span><br><span class="line">        &#125; <span class="keyword">catch</span> (IOException e) &#123;</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">ClassNotFoundException</span>(name, e);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="type">byte</span>[] loadClassBytes(String name) <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">filePath</span> <span class="operator">=</span> classDir + File.separatorChar</span><br><span class="line">            + name.replace(<span class="string">&#x27;.&#x27;</span>, File.separatorChar) + <span class="string">&quot;.class&quot;</span>;</span><br><span class="line">        <span class="keyword">return</span> Files.readAllBytes(Path.of(filePath));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 使用提示：若 com.example.User 已经在当前项目的 classpath 下，</span></span><br><span class="line"><span class="comment">// 由于双亲委派机制会直接由 Application ClassLoader 加载，不会进入自定义 findClass()！</span></span><br><span class="line"><span class="comment">// 必须将目标 .class 文件移出 classpath，放到独立目录（如 /tmp/classes）才会走 findClass()。</span></span><br><span class="line"><span class="type">MyClassLoader</span> <span class="variable">loader</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">MyClassLoader</span>(<span class="string">&quot;/tmp/classes&quot;</span>);</span><br><span class="line">Class&lt;?&gt; clazz = loader.loadClass(<span class="string">&quot;com.example.User&quot;</span>);</span><br><span class="line"><span class="type">Object</span> <span class="variable">instance</span> <span class="operator">=</span> clazz.getDeclaredConstructor().newInstance();</span><br></pre></td></tr></table></figure>
+
+<h3 id="10-5-2-打破双亲委派（重写-loadClass-时的安全检查）"><a href="#10-5-2-打破双亲委派（重写-loadClass-时的安全检查）" class="headerlink" title="10.5.2 打破双亲委派（重写 loadClass 时的安全检查）"></a>10.5.2 打破双亲委派（重写 <code>loadClass</code> 时的安全检查）</h3><p>若需要像 Tomcat &#x2F; 插件隔离框架那样优先自己加载类，需重写 <code>loadClass(String name, boolean resolve)</code>，但<strong>必须强制将 JDK 核心与平台包继续委派给父加载器</strong>（否则破坏安全沙箱，且 JVM 禁止自定义加载器定义 <code>java.*</code> 包下的类，会直接抛 <code>SecurityException</code>）：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Override</span></span><br><span class="line"><span class="keyword">protected</span> Class&lt;?&gt; loadClass(String name, <span class="type">boolean</span> resolve) <span class="keyword">throws</span> ClassNotFoundException &#123;</span><br><span class="line">    <span class="keyword">synchronized</span> (getClassLoadingLock(name)) &#123;</span><br><span class="line">        Class&lt;?&gt; c = findLoadedClass(name);</span><br><span class="line">        <span class="keyword">if</span> (c == <span class="literal">null</span>) &#123;</span><br><span class="line">            <span class="comment">// 强制将 JDK 核心/平台类委派给父加载器，保障安全沙箱</span></span><br><span class="line">            <span class="keyword">if</span> (name.startsWith(<span class="string">&quot;java.&quot;</span>) || name.startsWith(<span class="string">&quot;javax.&quot;</span>)</span><br><span class="line">                || name.startsWith(<span class="string">&quot;sun.&quot;</span>) || name.startsWith(<span class="string">&quot;jdk.&quot;</span>)) &#123;</span><br><span class="line">                c = getParent().loadClass(name);</span><br><span class="line">            &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                <span class="keyword">try</span> &#123;</span><br><span class="line">                    c = findClass(name); <span class="comment">// 优先从自定义路径加载</span></span><br><span class="line">                &#125; <span class="keyword">catch</span> (ClassNotFoundException e) &#123;</span><br><span class="line">                    c = <span class="built_in">super</span>.loadClass(name, <span class="literal">false</span>); <span class="comment">// 加载不到再兜底委派父加载器</span></span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span> (resolve) &#123;</span><br><span class="line">            resolveClass(c);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> c;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <hr>
-<h2 id="10-5-自定义类加载器"><a href="#10-5-自定义类加载器" class="headerlink" title="10.5 自定义类加载器"></a>10.5 自定义类加载器</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">MyClassLoader</span> <span class="keyword">extends</span> <span class="title class_">ClassLoader</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> String classPath;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">MyClassLoader</span><span class="params">(String classPath)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.classPath = classPath;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">protected</span> Class&lt;?&gt; findClass(String name) <span class="keyword">throws</span> ClassNotFoundException &#123;</span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">            <span class="type">byte</span>[] data = loadByte(name);</span><br><span class="line">            <span class="keyword">return</span> defineClass(name, data, <span class="number">0</span>, data.length);</span><br><span class="line">        &#125; <span class="keyword">catch</span> (IOException e) &#123;</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">ClassNotFoundException</span>(name, e);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="type">byte</span>[] loadByte(String name) <span class="keyword">throws</span> IOException &#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">path</span> <span class="operator">=</span> classPath + File.separatorChar +</span><br><span class="line">            name.replace(<span class="string">&#x27;.&#x27;</span>, File.separatorChar) + <span class="string">&quot;.class&quot;</span>;</span><br><span class="line">        <span class="keyword">return</span> Files.readAllBytes(Path.of(path));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 使用</span></span><br><span class="line"><span class="type">MyClassLoader</span> <span class="variable">loader</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">MyClassLoader</span>(<span class="string">&quot;/tmp/classes&quot;</span>);</span><br><span class="line">Class&lt;?&gt; clazz = loader.loadClass(<span class="string">&quot;com.example.User&quot;</span>);</span><br><span class="line"><span class="type">Object</span> <span class="variable">instance</span> <span class="operator">=</span> clazz.getDeclaredConstructor().newInstance();</span><br></pre></td></tr></table></figure>
+<h2 id="10-6-JIT-编译与逃逸分析"><a href="#10-6-JIT-编译与逃逸分析" class="headerlink" title="10.6 JIT 编译与逃逸分析"></a>10.6 JIT 编译与逃逸分析</h2><h3 id="10-6-1-JIT-即时编译"><a href="#10-6-1-JIT-即时编译" class="headerlink" title="10.6.1 JIT 即时编译"></a>10.6.1 JIT 即时编译</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Java 源码 ─→ javac ─→ 字节码 (.class) ─→ 解释执行（启动快，执行较慢）</span><br><span class="line">                                               │ 热点代码探测（方法调用/回边计数器）</span><br><span class="line">                                               ▼</span><br><span class="line">                                    JIT 分层编译（C1 / C2）─→ 本地机器码存入 CodeCache（极快）</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>C1 编译器（Client Compiler）</strong>：编译速度快，执行基础优化（方法内联、去虚拟化等）</li>
+<li><strong>C2 编译器（Server Compiler）</strong>：编译耗时较长，但执行深度激进优化（逃逸分析、标量替换、循环展开、分支预测等）</li>
+<li><strong>分层编译（Tiered Compilation，JDK 8+ 默认开启）</strong>：结合解释执行（Level 0）、C1（Level 1~3）与 C2（Level 4），兼顾冷启动速度与长期峰值吞吐量</li>
+</ul>
+<h3 id="10-6-2-逃逸分析（Escape-Analysis）"><a href="#10-6-2-逃逸分析（Escape-Analysis）" class="headerlink" title="10.6.2 逃逸分析（Escape Analysis）"></a>10.6.2 逃逸分析（Escape Analysis）</h3><p>C2 编译器在编译期分析对象的动态作用域，判断其是否“逃逸”出当前方法（方法逃逸）或当前线程（线程逃逸）。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 未逃逸：Point 实例仅在方法内部使用，未作为返回值或赋给外部共享字段</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">compute</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="type">Point</span> <span class="variable">p</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Point</span>(<span class="number">1</span>, <span class="number">2</span>);</span><br><span class="line">    <span class="keyword">return</span> p.x + p.y;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>基于逃逸分析的核心优化：</strong></p>
+<ol>
+<li><strong>标量替换（Scalar Replacement）与“栈上分配”的真实情况</strong>：<ul>
+<li>理论上，未逃逸对象可直接在栈上分配随栈帧销毁免去 GC；</li>
+<li><strong>但 HotSpot JVM 并未独立实现完整对象的栈上分配</strong>，而是通过<strong>标量替换</strong>达到同等甚至更优的效果：将无法再拆解的基本类型&#x2F;引用称为“标量”，将对象称为“聚合量”；若对象未逃逸，JIT 直接将其拆解为若干独立基本类型局部变量（<code>new Point(1, 2)</code> → <code>int x = 1; int y = 2;</code>），直接分配在<strong>栈帧局部变量表或 CPU 寄存器</strong>中，根本不在堆上创建对象，也就完全没有 GC 压力。</li>
+</ul>
+</li>
+<li><strong>同步消除 &#x2F; 锁消除（Lock Elimination）</strong>：<ul>
+<li>若对象未逃逸出当前线程（如方法内部局部变量 <code>StringBuffer</code>），JIT 会自动消除该对象上的 <code>synchronized</code> 锁操作。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="10-7-JVM-调优实战"><a href="#10-7-JVM-调优实战" class="headerlink" title="10.7 JVM 调优实战"></a>10.7 JVM 调优实战</h2><h3 id="10-7-1-常用-JVM-参数"><a href="#10-7-1-常用-JVM-参数" class="headerlink" title="10.7.1 常用 JVM 参数"></a>10.7.1 常用 JVM 参数</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ===== 1. 堆与元空间基础配置 =====</span></span><br><span class="line">-Xms2g                    <span class="comment"># 初始堆大小（生产建议与 -Xmx 一致，避免运行时扩缩容抖动）</span></span><br><span class="line">-Xmx2g                    <span class="comment"># 最大堆大小</span></span><br><span class="line">-XX:MetaspaceSize=256m    <span class="comment"># 首次触发元空间 Full GC（类卸载）的水位阈值（注意：不是初始分配大小！）</span></span><br><span class="line">-XX:MaxMetaspaceSize=256m <span class="comment"># 元空间最大上限，防止动态类泄漏耗尽宿主机内存</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ===== 2. 收集器配置（注意：G1 严禁手动设置 -Xmn！）=====</span></span><br><span class="line"><span class="comment"># 方案 A：使用 Parallel 等传统分代收集器时，可显式指定新生代大小</span></span><br><span class="line"><span class="comment"># -XX:+UseParallelGC -Xmn768m</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 方案 B：使用 G1 收集器（千万不要设置 -Xmn 或 -XX:NewRatio，否则破坏 G1 动态调整新生代 Region 的能力，导致停顿目标失效！）</span></span><br><span class="line">-XX:+UseG1GC</span><br><span class="line">-XX:MaxGCPauseMillis=200</span><br><span class="line"></span><br><span class="line"><span class="comment"># 方案 C：使用分代 ZGC（JDK 21 开启，JDK 23+ 默认分代）</span></span><br><span class="line"><span class="comment"># -XX:+UseZGC -XX:+ZGenerational</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ===== 3. GC 日志参数（JDK 8 vs JDK 9+/17/21 对照）=====</span></span><br><span class="line"><span class="comment"># JDK 8 写法：</span></span><br><span class="line"><span class="comment"># -XX:+PrintGCDetails -XX:+PrintGCDateStamps -Xloggc:/var/log/app/gc.log -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=100M</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># JDK 9+ / JDK 17 / JDK 21 统一日志写法（JEP 158）：</span></span><br><span class="line">-Xlog:gc*:file=/var/log/app/gc.log:<span class="keyword">time</span>,<span class="built_in">uptime</span>,level,tags:filecount=5,filesize=100m</span><br><span class="line"></span><br><span class="line"><span class="comment"># ===== 4. OOM 自动堆转储 =====</span></span><br><span class="line">-XX:+HeapDumpOnOutOfMemoryError</span><br><span class="line">-XX:HeapDumpPath=/var/log/app/heapdump.hprof</span><br></pre></td></tr></table></figure>
+
+<h3 id="10-7-2-常用诊断与监控工具"><a href="#10-7-2-常用诊断与监控工具" class="headerlink" title="10.7.2 常用诊断与监控工具"></a>10.7.2 常用诊断与监控工具</h3><p><strong>1. JDK 命令行工具</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># jps：查看本机 Java 进程 PID 与主类</span></span><br><span class="line">jps -l</span><br><span class="line"></span><br><span class="line"><span class="comment"># jinfo：查看/动态修改部分 JVM 参数</span></span><br><span class="line">jinfo -flags &lt;PID&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># jstack：导出线程栈快照（排查死锁、CPU 100%、线程阻塞）</span></span><br><span class="line">jstack &lt;PID&gt; &gt; thread.dump</span><br><span class="line"></span><br><span class="line"><span class="comment"># jmap：查看堆对象统计或导出堆转储（注意：生产大堆导出会短暂 STW，尽量先摘流量）</span></span><br><span class="line">jmap -histo:live &lt;PID&gt; | <span class="built_in">head</span> -n 30</span><br><span class="line">jmap -dump:live,format=b,file=heap.hprof &lt;PID&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># jstat：持续观察各内存区占比与 YGC/FGC 次数及耗时</span></span><br><span class="line">jstat -gcutil &lt;PID&gt; 1000 10  <span class="comment"># 每秒打印 1 次，共 10 次</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>2. VisualVM（图形化诊断工具）</strong></p>
+<ul>
+<li>支持本地进程自动发现与远程 JMX 连接，可直观查看 <strong>CPU 抽样热点、堆&#x2F;元空间实时曲线、线程状态时间轴、死锁检测</strong>，并直接打开分析 <code>.hprof</code> 堆转储文件（独立版本从官网下载，JDK 9+ 已从标准 JDK 剥离）。</li>
+</ul>
+<p><strong>3. Arthas（阿里开源线上诊断神器，无需重启 JVM）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动并 attach 目标 Java 进程</span></span><br><span class="line">java -jar arthas-boot.jar</span><br><span class="line"></span><br><span class="line"><span class="comment"># 常用高频实战命令（进入 Arthas 交互终端后执行）：</span></span><br><span class="line">dashboard                                                     <span class="comment"># 实时大盘：线程、堆/非堆内存、GC、CPU 概览</span></span><br><span class="line">thread -n 3                                                   <span class="comment"># 查看当前 CPU 占用最高的 3 个线程栈</span></span><br><span class="line">thread -b                                                     <span class="comment"># 一键定位阻塞其他线程的锁持有者（查死锁/锁竞争）</span></span><br><span class="line">trace com.example.OrderService createOrder                    <span class="comment"># 追踪方法内部每一步子调用耗时，定位慢接口瓶颈</span></span><br><span class="line">watch com.example.OrderService createOrder <span class="string">&#x27;&#123;params,returnObj,throwExp&#125;&#x27;</span> -x 2  <span class="comment"># 实时观测入参、返回值与异常</span></span><br><span class="line">jad com.example.OrderService                                  <span class="comment"># 反编译线上运行中的字节码，核对发布代码是否生效</span></span><br></pre></td></tr></table></figure>
 
 <hr>
-<h2 id="10-6-JIT-编译与逃逸分析"><a href="#10-6-JIT-编译与逃逸分析" class="headerlink" title="10.6 JIT 编译与逃逸分析"></a>10.6 JIT 编译与逃逸分析</h2><h3 id="10-6-1-JIT-编译"><a href="#10-6-1-JIT-编译" class="headerlink" title="10.6.1 JIT 编译"></a>10.6.1 JIT 编译</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Java 源码 → javac → 字节码 → 解释执行（慢）</span><br><span class="line">                                    ↓ 热点代码</span><br><span class="line">                              JIT 编译 → 机器码（快）</span><br></pre></td></tr></table></figure>
-
-<ul>
-<li><strong>热点代码</strong>：被多次调用的方法或循环体</li>
-<li><strong>判断标准</strong>：方法调用计数器 + 回边计数器</li>
-<li><strong>C1 编译器</strong>（Client Compiler）：快速编译，简单优化</li>
-<li><strong>C2 编译器</strong>（Server Compiler）：深度优化，编译慢</li>
-<li><strong>分层编译</strong>：先 C1 编译，热点代码再用 C2 重新编译（JDK 8+）</li>
-</ul>
-<h3 id="10-6-2-逃逸分析"><a href="#10-6-2-逃逸分析" class="headerlink" title="10.6.2 逃逸分析"></a>10.6.2 逃逸分析</h3><p>分析对象的作用域，判断对象是否逃逸出方法或线程。</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 未逃逸：对象只在方法内部使用</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">method</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="type">Point</span> <span class="variable">p</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Point</span>(<span class="number">1</span>, <span class="number">2</span>);  <span class="comment">// p 未逃逸出方法</span></span><br><span class="line">    System.out.println(p.x + p.y);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>逃逸分析的三种优化：</strong></p>
-<p><strong>1. 栈上分配（Stack Allocation）</strong></p>
-<ul>
-<li>对象未逃逸时，在栈上分配而非堆上</li>
-<li>方法结束自动回收，无需 GC</li>
-</ul>
-<p><strong>2. 标量替换（Scalar Replacement）</strong></p>
-<ul>
-<li>将对象拆解为基本类型变量</li>
-<li><code>new Point(1, 2)</code> → <code>int x = 1; int y = 2;</code></li>
-</ul>
-<p><strong>3. 锁消除（Lock Elimination）</strong></p>
-<ul>
-<li>对象未逃逸出线程时，消除同步锁</li>
-<li><code>StringBuffer</code> 在方法内部使用时，锁会被消除</li>
-</ul>
-<hr>
-<h2 id="10-7-JVM-调优实战"><a href="#10-7-JVM-调优实战" class="headerlink" title="10.7 JVM 调优实战"></a>10.7 JVM 调优实战</h2><h3 id="10-7-1-常用-JVM-参数"><a href="#10-7-1-常用-JVM-参数" class="headerlink" title="10.7.1 常用 JVM 参数"></a>10.7.1 常用 JVM 参数</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 堆内存</span></span><br><span class="line">-Xms512m           <span class="comment"># 初始堆大小</span></span><br><span class="line">-Xmx1024m          <span class="comment"># 最大堆大小</span></span><br><span class="line">-Xmn256m           <span class="comment"># 新生代大小</span></span><br><span class="line">-XX:MetaspaceSize=256m   <span class="comment"># 元空间初始大小</span></span><br><span class="line">-XX:MaxMetaspaceSize=512m <span class="comment"># 元空间最大大小</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># GC 收集器</span></span><br><span class="line">-XX:+UseG1GC                <span class="comment"># 使用 G1</span></span><br><span class="line">-XX:MaxGCPauseMillis=200    <span class="comment"># G1 最大停顿时间</span></span><br><span class="line">-XX:+UseZGC                 <span class="comment"># 使用 ZGC（JDK 11+）</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># GC 日志（JDK 9+）</span></span><br><span class="line">-Xlog:gc*:file=gc.log:<span class="keyword">time</span>,<span class="built_in">uptime</span>,level,tags</span><br><span class="line"></span><br><span class="line"><span class="comment"># 堆转储</span></span><br><span class="line">-XX:+HeapDumpOnOutOfMemoryError</span><br><span class="line">-XX:HeapDumpPath=/tmp/heapdump.hprof</span><br></pre></td></tr></table></figure>
-
-<h3 id="10-7-2-常用诊断工具"><a href="#10-7-2-常用诊断工具" class="headerlink" title="10.7.2 常用诊断工具"></a>10.7.2 常用诊断工具</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># jps：查看 Java 进程</span></span><br><span class="line">jps -l</span><br><span class="line"></span><br><span class="line"><span class="comment"># jinfo：查看 JVM 参数</span></span><br><span class="line">jinfo -flags &lt;PID&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># jstack：线程栈快照（排查死锁、线程阻塞）</span></span><br><span class="line">jstack &lt;PID&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># jmap：堆转储</span></span><br><span class="line">jmap -dump:format=b,file=heap.hprof &lt;PID&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># jstat：GC 统计</span></span><br><span class="line">jstat -gcutil &lt;PID&gt; 1000 10  <span class="comment"># 每秒打印 GC 统计，共 10 次</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Arthas（阿里开源的 Java 诊断工具）</span></span><br><span class="line"><span class="comment"># 线上排查首选，无需重启 JVM</span></span><br><span class="line">java -jar arthas-boot.jar</span><br></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="10-8-OOM-问题排查"><a href="#10-8-OOM-问题排查" class="headerlink" title="10.8 OOM 问题排查"></a>10.8 OOM 问题排查</h2><h3 id="10-8-1-常见-OOM-类型"><a href="#10-8-1-常见-OOM-类型" class="headerlink" title="10.8.1 常见 OOM 类型"></a>10.8.1 常见 OOM 类型</h3><table>
+<h2 id="10-8-OOM-问题排查与线上案例"><a href="#10-8-OOM-问题排查与线上案例" class="headerlink" title="10.8 OOM 问题排查与线上案例"></a>10.8 OOM 问题排查与线上案例</h2><h3 id="10-8-1-常见-OOM-类型"><a href="#10-8-1-常见-OOM-类型" class="headerlink" title="10.8.1 常见 OOM 类型"></a>10.8.1 常见 OOM 类型</h3><table>
 <thead>
 <tr>
-<th>OOM 类型</th>
-<th>原因</th>
+<th>OOM 类型（<code>java.lang.OutOfMemoryError</code>）</th>
+<th>核心原因</th>
 <th>排查方向</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><code>Java heap space</code></td>
-<td>堆内存不足</td>
-<td>内存泄漏？堆太小？</td>
+<td>堆内存耗尽，无法为新对象分配空间</td>
+<td>集合内存泄漏？大对象&#x2F;大查询未分页？<code>-Xmx</code> 过小？</td>
 </tr>
 <tr>
 <td><code>Metaspace</code></td>
-<td>类加载过多</td>
-<td>动态生成类过多？</td>
+<td>元空间满，类元数据无法加载</td>
+<td>动态代理&#x2F;反射&#x2F;Groovy 脚本持续生成新类且类加载器无法回收？</td>
 </tr>
 <tr>
 <td><code>GC overhead limit exceeded</code></td>
-<td>GC 耗时过长</td>
-<td>内存泄漏</td>
+<td>超过 98% 时间在做 GC 但回收不到 2% 堆空间</td>
+<td>存在内存泄漏或堆容量已到极限</td>
 </tr>
 <tr>
 <td><code>Direct buffer memory</code></td>
-<td>堆外内存不足</td>
-<td>NIO Buffer 未释放？</td>
+<td>堆外直接内存耗尽</td>
+<td>Netty <code>ByteBuf</code> 未 <code>release()</code>？<code>-XX:MaxDirectMemorySize</code> 过小？</td>
 </tr>
 <tr>
 <td><code>Unable to create new native thread</code></td>
-<td>线程数超限</td>
-<td>线程池配置？</td>
-</tr>
-<tr>
-<td><code>StackOverflowError</code></td>
-<td>栈深度超限</td>
-<td>递归太深？</td>
+<td>操作系统无法再创建本地线程</td>
+<td>线程泄漏&#x2F;无限制创建线程池？OS <code>ulimit -u</code> 或 <code>pid_max</code> 偏小？</td>
 </tr>
 </tbody></table>
-<h3 id="10-8-2-排查步骤"><a href="#10-8-2-排查步骤" class="headerlink" title="10.8.2 排查步骤"></a>10.8.2 排查步骤</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">1. 确认 OOM 类型 → 看异常信息</span><br><span class="line">2. 获取堆转储 → -XX:+HeapDumpOnOutOfMemoryError 或 jmap -dump</span><br><span class="line">3. 分析堆转储 → MAT（Memory Analyzer Tool）或 VisualVM</span><br><span class="line">4. 查找大对象 / 泄漏对象 → MAT 的 Leak Suspects 报告</span><br><span class="line">5. 定位代码 → 查看 GC Roots 引用链</span><br><span class="line">6. 修复 → 修复代码或调整 JVM 参数</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p><strong>区分注意：<code>StackOverflowError</code> 不属于 OOM！</strong><br><code>StackOverflowError</code> 与 <code>OutOfMemoryError</code> 同为 <code>VirtualMachineError</code> 的子类，但它是<strong>单线程调用栈深度超限</strong>（常见于无终止条件递归或相互循环调用，可通过 <code>-Xss</code> 调整单线程栈大小），并非内存分配耗尽的 OOM。</p>
+</blockquote>
+<h3 id="10-8-2-标准排查步骤"><a href="#10-8-2-标准排查步骤" class="headerlink" title="10.8.2 标准排查步骤"></a>10.8.2 标准排查步骤</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">1. 确认错误类型与监控曲线 → 查看异常堆栈，并用 jstat / Grafana 确认老年代是否呈锯齿状上升（回收不掉）</span><br><span class="line">2. 获取堆转储文件 → 优先利用 -XX:+HeapDumpOnOutOfMemoryError 自动落盘，或摘流量后 jmap -dump</span><br><span class="line">3. 使用 MAT 分析快照 → 查看 Leak Suspects 报告与 Dominator Tree（支配树），按 Retained Heap 降序找大头</span><br><span class="line">4. 追溯 GC Roots 引用链 → 右键对象 → Path to GC Roots (exclude weak/soft references) 定位强引用持有者</span><br><span class="line">5. 结合代码与日志修复 → 修复泄漏根因或调整 JVM 参数，压测验证老年代回落正常</span><br></pre></td></tr></table></figure>
 
+<h3 id="10-8-3-线上-OOM-排查实战案例（MAT-定位静态缓存泄漏）"><a href="#10-8-3-线上-OOM-排查实战案例（MAT-定位静态缓存泄漏）" class="headerlink" title="10.8.3 线上 OOM 排查实战案例（MAT 定位静态缓存泄漏）"></a>10.8.3 线上 OOM 排查实战案例（MAT 定位静态缓存泄漏）</h3><ul>
+<li><strong>故障现象</strong>：某订单报表服务上线 3 天后，监控告警频繁触发 Full GC，接口 RT 从 50ms 飙升至 5s，最终抛出 <code>java.lang.OutOfMemoryError: Java heap space</code> 进程重启。</li>
+<li><strong>第一步（现场指标确认）</strong>：执行 <code>jstat -gcutil &lt;PID&gt; 2000</code> 观察到老年代占比 <code>O</code> 长期卡在 <code>99.8%</code>，<code>FGC</code> 每 10 秒增加 1 次，每次回收后老年代几乎不下降——<strong>典型内存泄漏特征</strong>（而非单纯突发大流量）。</li>
+<li><strong>第二步（获取并导入堆快照）</strong>：服务已配置 <code>-XX:+HeapDumpOnOutOfMemoryError</code>，直接拉取自动生成的 <code>heapdump.hprof</code> 导入 <strong>Eclipse MAT</strong>。</li>
+<li><strong>第三步（定位泄漏点）</strong>：<ol>
+<li>打开 MAT 的 <strong>Dominator Tree</strong>，发现一个 <code>java.util.concurrent.ConcurrentHashMap</code> 实例的 <strong>Retained Heap</strong> 高达 <code>3.4 GB</code>（占 4G 堆的 85%），内部存有 180 万条报表缓存对象；</li>
+<li>右键该对象执行 <strong>Path to GC Roots → exclude all phantom&#x2F;weak&#x2F;soft etc. references</strong>，迅速追踪到业务类 <code>ReportExportService</code> 中的 <code>private static final Map&lt;String, byte[]&gt; EXPORT_CACHE = new ConcurrentHashMap&lt;&gt;();</code>；</li>
+<li>排查代码发现：导出任务以 <code>userId + timestamp</code> 作为 key 写入静态 Map，只放不删且无容量上限与过期淘汰，导致历史报表字节数组永久强引用无法被 GC 回收。</li>
+</ol>
+</li>
+<li><strong>第四步（修复与验证）</strong>：将无界静态 Map 替换为 <strong>Caffeine 有界本地缓存</strong>（设置 <code>maximumSize(500)</code> + <code>expireAfterWrite(10, TimeUnit.MINUTES)</code>）或改为导出流式写入对象存储 OSS 后返回下载链接；灰度上线观察 24 小时，老年代稳定在 25%~40% 周期性回落，Full GC 归零。</li>
+</ul>
 <hr>
-<h2 id="10-9-字节码结构与执行引擎"><a href="#10-9-字节码结构与执行引擎" class="headerlink" title="10.9 字节码结构与执行引擎"></a>10.9 字节码结构与执行引擎</h2><h3 id="10-9-1-class-文件结构"><a href="#10-9-1-class-文件结构" class="headerlink" title="10.9.1 class 文件结构"></a>10.9.1 class 文件结构</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">ClassFile &#123;</span><br><span class="line">    u4 magic;                    // 魔数：CAFEBABE</span><br><span class="line">    u2 minor_version;            // 次版本号</span><br><span class="line">    u2 major_version;            // 主版本号（52=JDK8, 61=JDK17）</span><br><span class="line">    u2 constant_pool_count;      // 常量池计数</span><br><span class="line">    cp_info constant_pool[];     // 常量池</span><br><span class="line">    u2 access_flags;             // 访问标志（public、abstract 等）</span><br><span class="line">    u2 this_class;               // 当前类</span><br><span class="line">    u2 super_class;              // 父类</span><br><span class="line">    u2 interfaces_count;         // 接口计数</span><br><span class="line">    u2 interfaces[];             // 接口表</span><br><span class="line">    u2 fields_count;             // 字段计数</span><br><span class="line">    field_info fields[];         // 字段表</span><br><span class="line">    u2 methods_count;            // 方法计数</span><br><span class="line">    method_info methods[];       // 方法表</span><br><span class="line">    u2 attributes_count;         // 属性计数</span><br><span class="line">    attribute_info attributes[]; // 属性表</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="10-9-字节码结构与执行引擎"><a href="#10-9-字节码结构与执行引擎" class="headerlink" title="10.9 字节码结构与执行引擎"></a>10.9 字节码结构与执行引擎</h2><h3 id="10-9-1-class-文件结构"><a href="#10-9-1-class-文件结构" class="headerlink" title="10.9.1 class 文件结构"></a>10.9.1 class 文件结构</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">ClassFile &#123;</span><br><span class="line">    u4 magic;                    // 魔数：0xCAFEBABE</span><br><span class="line">    u2 minor_version;            // 次版本号</span><br><span class="line">    u2 major_version;            // 主版本号（52=JDK 8, 61=JDK 17, 65=JDK 21）</span><br><span class="line">    u2 constant_pool_count;      // 常量池计数</span><br><span class="line">    cp_info constant_pool[];     // 常量池</span><br><span class="line">    u2 access_flags;             // 访问标志（public、abstract、final 等）</span><br><span class="line">    u2 this_class;               // 当前类索引</span><br><span class="line">    u2 super_class;              // 父类索引</span><br><span class="line">    u2 interfaces_count;         // 接口计数</span><br><span class="line">    u2 interfaces[];             // 接口索引表</span><br><span class="line">    u2 fields_count;             // 字段计数</span><br><span class="line">    field_info fields[];         // 字段表</span><br><span class="line">    u2 methods_count;            // 方法计数</span><br><span class="line">    method_info methods[];       // 方法表（字节码位于 Code 属性中）</span><br><span class="line">    u2 attributes_count;         // 属性计数</span><br><span class="line">    attribute_info attributes[]; // 属性表</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<h3 id="10-9-2-查看字节码"><a href="#10-9-2-查看字节码" class="headerlink" title="10.9.2 查看字节码"></a>10.9.2 查看字节码</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 使用 javap 反编译</span></span><br><span class="line">javap -v -p MyClass.class</span><br><span class="line"></span><br><span class="line"><span class="comment"># 常见字节码指令</span></span><br><span class="line"><span class="comment"># 加载/存储：iload, aload, istore, astore</span></span><br><span class="line"><span class="comment"># 运算：iadd, isub, imul, idiv</span></span><br><span class="line"><span class="comment"># 比较：if_icmpne, if_icmpeq</span></span><br><span class="line"><span class="comment"># 栈操作：dup, pop, swap</span></span><br><span class="line"><span class="comment"># 方法调用：invokevirtual, invokeinterface, invokespecial, invokestatic, invokedynamic</span></span><br><span class="line"><span class="comment"># 对象创建：new, newarray, anewarray</span></span><br></pre></td></tr></table></figure>
+<h3 id="10-9-2-查看字节码"><a href="#10-9-2-查看字节码" class="headerlink" title="10.9.2 查看字节码"></a>10.9.2 查看字节码</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 使用 javap 反编译查看常量池、局部变量表与字节码指令</span></span><br><span class="line">javap -v -p MyClass.class</span><br><span class="line"></span><br><span class="line"><span class="comment"># 常见字节码指令速览：</span></span><br><span class="line"><span class="comment"># 加载/存储：iload, aload, istore, astore</span></span><br><span class="line"><span class="comment"># 算术运算：iadd, isub, imul, idiv</span></span><br><span class="line"><span class="comment"># 流程控制：if_icmpne, if_icmpeq, goto</span></span><br><span class="line"><span class="comment"># 栈帧操作：dup, pop, swap</span></span><br><span class="line"><span class="comment"># 方法调用：invokevirtual, invokeinterface, invokespecial, invokestatic, invokedynamic</span></span><br><span class="line"><span class="comment"># 对象创建：new, newarray, anewarray</span></span><br></pre></td></tr></table></figure>
 
+<h3 id="10-9-3-执行引擎核心原理"><a href="#10-9-3-执行引擎核心原理" class="headerlink" title="10.9.3 执行引擎核心原理"></a>10.9.3 执行引擎核心原理</h3><p>JVM 执行引擎负责将字节码解释或编译为机器指令执行，其核心设计包括三个方面：</p>
+<p><strong>1. 基于栈的字节码执行模型</strong></p>
+<ul>
+<li>HotSpot 执行引擎采用<strong>基于栈（Stack-based）的指令集架构</strong>（对比基于寄存器的 x86 &#x2F; Dalvik）：指令不显式携带寄存器地址，而是围绕当前栈帧的<strong>局部变量表</strong>与<strong>操作数栈</strong>完成计算。</li>
+<li>例如计算 <code>a + b</code>：先通过 <code>iload_1</code>、<code>iload_2</code> 将两个整数压入操作数栈，再执行无操作数指令 <code>iadd</code> 弹出栈顶两数相加并将结果压栈，最后 <code>istore_3</code> 存回局部变量表。</li>
+<li><strong>优势</strong>：指令编码紧凑、完全不依赖底层 CPU 物理寄存器数量，具备极佳的跨平台可移植性；指令条数略多但热点代码会经 JIT 编译为高效的基于寄存器本地机器码。</li>
+</ul>
+<p><strong>2. 解释器与分层编译协同（混合模式 <code>-Xmixed</code>）</strong></p>
+<ul>
+<li>启动初期由<strong>模板解释器</strong>逐条翻译执行字节码，保证极快冷启动；</li>
+<li>同时通过方法调用计数器与循环回边计数器监控热点代码，触发 C1&#x2F;C2 <strong>分层编译</strong>，并通过 <strong>OSR（On-Stack Replacement，栈上替换）</strong> 支持在长循环执行中途直接切换到编译后的高效机器码。</li>
+</ul>
+<p><strong>3. 方法分派与虚方法表（vtable）</strong></p>
+<ul>
+<li><strong>静态分派（编译期确定 → 方法重载 Overload）</strong>：根据变量的<strong>静态类型</strong>（声明类型）在编译期就确定要调用的方法签名。</li>
+<li><strong>动态分派（运行期确定 → 方法重写 Override）</strong>：对于 <code>invokevirtual</code> 指令，运行期根据操作数栈顶对象的<strong>实际类型</strong>查找最终方法实现，这是 Java 多态的底层基石。</li>
+<li><strong>虚方法表（vtable）与接口方法表（itable）</strong>：为了避免每次动态分派都沿继承链逐级向上搜索父类方法元数据，JVM 在类连接阶段为每个类在方法区构建一张 <strong><code>vtable</code></strong>（接口调用对应 <code>itable</code>）。子类未重写的方法在 <code>vtable</code> 中保持与父类相同的索引偏移并直接指向父类入口，重写的方法则替换为子类实现地址；运行期只需通过对象类型指针按固定偏移 O(1) 查表跳转即可。</li>
+</ul>
 <hr>
-<h2 id="面试精选"><a href="#面试精选" class="headerlink" title="面试精选"></a>面试精选</h2><h3 id="1-JVM-内存模型有哪些区域？"><a href="#1-JVM-内存模型有哪些区域？" class="headerlink" title="1. JVM 内存模型有哪些区域？"></a>1. JVM 内存模型有哪些区域？</h3><p>线程私有：程序计数器（当前指令地址）、虚拟机栈（栈帧：局部变量表、操作数栈、动态链接、返回地址）、本地方法栈（native 方法）。线程共享：堆（对象实例，GC 主要区域）、方法区&#x2F;元空间（类信息、常量池、静态变量）。</p>
-<h3 id="2-垃圾回收算法有哪些？"><a href="#2-垃圾回收算法有哪些？" class="headerlink" title="2. 垃圾回收算法有哪些？"></a>2. 垃圾回收算法有哪些？</h3><p>标记-清除（碎片多）、标记-复制（空间浪费，无碎片）、标记-整理（无碎片，移动开销大）、分代收集（新生代用复制，老年代用标记-清除&#x2F;整理）。HotSpot 新生代用 Eden:S0:S1 &#x3D; 8:1:1 的复制算法。</p>
-<h3 id="3-G1-和-CMS-的区别？"><a href="#3-G1-和-CMS-的区别？" class="headerlink" title="3. G1 和 CMS 的区别？"></a>3. G1 和 CMS 的区别？</h3><p>CMS 关注低停顿，标记-清除，有碎片，四阶段（初始标记→并发标记→重新标记→并发清除），JDK 14 已废弃。G1 关注可预测停顿，分 Region 整堆收集，可设最大停顿时间，JDK 9+ 默认收集器。G1 适合大堆（6GB+），CMS 适合中等堆。</p>
-<h3 id="4-什么是双亲委派？为什么要这样设计？"><a href="#4-什么是双亲委派？为什么要这样设计？" class="headerlink" title="4. 什么是双亲委派？为什么要这样设计？"></a>4. 什么是双亲委派？为什么要这样设计？</h3><p>类加载时先委托父加载器加载，父加载器无法加载时才自己加载。目的：1）安全性，防止自定义类替换核心类（如 java.lang.String）；2）唯一性，保证同一个类只被加载一次。打破双亲委派的场景：JNDI（线程上下文类加载器）、Tomcat（WebApp 优先自己加载）、OSGi（网状结构）。</p>
-<h3 id="5-什么时候触发-Full-GC？"><a href="#5-什么时候触发-Full-GC？" class="headerlink" title="5. 什么时候触发 Full GC？"></a>5. 什么时候触发 Full GC？</h3><p>1）老年代空间不足；2）方法区&#x2F;元空间不足；3）调用 System.gc()（建议但不强制）；4）CMS GC 出现 Concurrent Mode Failure；5）进入老年代的平均大小大于老年代剩余空间。线上应避免频繁 Full GC，说明堆配置不合理或存在内存泄漏。</p>
-<h3 id="6-如何排查-OOM？"><a href="#6-如何排查-OOM？" class="headerlink" title="6. 如何排查 OOM？"></a>6. 如何排查 OOM？</h3><p>1）启动时加上 -XX:+HeapDumpOnOutOfMemoryError；2）OOM 发生后用 MAT 分析堆转储文件；3）Leak Suspects 报告自动定位疑似泄漏点；4）查看 GC Roots 引用链找到持有对象的代码；5）结合 jstat 查看 GC 趋势，确认是内存泄漏还是容量不足。</p>
-<h3 id="7-什么是逃逸分析？有什么优化？"><a href="#7-什么是逃逸分析？有什么优化？" class="headerlink" title="7. 什么是逃逸分析？有什么优化？"></a>7. 什么是逃逸分析？有什么优化？</h3><p>分析对象是否逃逸出方法或线程。三种优化：1）栈上分配（未逃逸对象在栈上分配，方法结束自动回收）；2）标量替换（对象拆解为基本类型变量）；3）锁消除（未逃逸出线程的对象，消除同步锁）。</p>
-<h3 id="8-JDK-8-为什么要用元空间替代永久代？"><a href="#8-JDK-8-为什么要用元空间替代永久代？" class="headerlink" title="8. JDK 8 为什么要用元空间替代永久代？"></a>8. JDK 8 为什么要用元空间替代永久代？</h3><p>1）永久代大小固定，容易 OOM；2）字符串常量池在 JDK 7 已移到堆；3）元空间使用本地内存，默认可动态扩展；4）方便 HotSpot 与 JRockit 合并。可通过 -XX:MaxMetaspaceSize 限制元空间大小。</p>
+<h2 id="面试精选"><a href="#面试精选" class="headerlink" title="面试精选"></a>面试精选</h2><h3 id="1-JVM-内存结构有哪些区域？和-JMM-有什么区别？"><a href="#1-JVM-内存结构有哪些区域？和-JMM-有什么区别？" class="headerlink" title="1. JVM 内存结构有哪些区域？和 JMM 有什么区别？"></a>1. JVM 内存结构有哪些区域？和 JMM 有什么区别？</h3><p>JVM 运行时数据区是物理&#x2F;逻辑内存分区，而 JMM 是多线程并发可见性与有序性规范。运行时数据区包括——线程私有：程序计数器、虚拟机栈（HotSpot 不支持单线程栈动态扩展）、本地方法栈；线程共享：堆（存放对象实例、数组，JDK 7+ 还包括静态变量和字符串常量池）、方法区&#x2F;元空间（使用本地内存，存类元数据与运行时常量池）。此外还有堆外的 <strong>CodeCache</strong>（存 JIT 本地机器码）与 <strong>直接内存（Direct Memory）</strong>（NIO 堆外缓冲）。</p>
+<h3 id="2-垃圾回收算法有哪些？"><a href="#2-垃圾回收算法有哪些？" class="headerlink" title="2. 垃圾回收算法有哪些？"></a>2. 垃圾回收算法有哪些？</h3><p>标记-清除（产生碎片）、标记-复制（无碎片但可用空间有折损，适合朝生夕死的新生代）、标记-整理（无碎片但移动对象 STW 开销大，适合老年代）、分代收集（新生代复制，老年代清除&#x2F;整理）。HotSpot 新生代默认 <code>Eden:S0:S1 = 8:1:1</code>。</p>
+<h3 id="3-G1-和-CMS-的区别？"><a href="#3-G1-和-CMS-的区别？" class="headerlink" title="3. G1 和 CMS 的区别？"></a>3. G1 和 CMS 的区别？</h3><p>CMS 是老年代收集器，采用标记-清除（有内存碎片、易触发浮动垃圾与 Concurrent Mode Failure），<strong>JDK 9 已废弃、JDK 14 已移除</strong>。G1 是 JDK 9+ 默认的整堆收集器，按等大 Region（JDK 18+ 上限 512MB）管理内存，局部采用复制整理避免碎片，支持 Young GC &#x2F; Mixed GC &#x2F; Full GC，并通过 <code>-XX:MaxGCPauseMillis</code> 实现可预测低停顿（注意使用 G1 严禁手动设置 <code>-Xmn</code>）。</p>
+<h3 id="4-什么是双亲委派？为什么要这样设计？"><a href="#4-什么是双亲委派？为什么要这样设计？" class="headerlink" title="4. 什么是双亲委派？为什么要这样设计？"></a>4. 什么是双亲委派？为什么要这样设计？</h3><p>类加载时先向上委托父加载器尝试加载，仅当父加载器无法加载时才由自己加载（JDK 9+ 模块化后由 <code>Platform ClassLoader</code> 替代 <code>Extension ClassLoader</code>）。目的是保证核心类库安全（防止伪造 <code>java.lang.String</code>）与类唯一性。打破场景：JDBC SPI（线程上下文类加载器）、Tomcat（<code>Common</code> 下分 <code>Catalina</code>&#x2F;<code>Shared</code> 兄弟节点，<code>WebApp</code> 先委派核心类再优先自行加载业务类）、OSGi。</p>
+<h3 id="5-什么时候触发-Full-GC？"><a href="#5-什么时候触发-Full-GC？" class="headerlink" title="5. 什么时候触发 Full GC？"></a>5. 什么时候触发 Full GC？</h3><p>1）老年代空间不足；2）元空间达到 <code>-XX:MetaspaceSize</code> 阈值或空间不足；3）显式调用 <code>System.gc()</code>（建议执行，可用 <code>-XX:+DisableExplicitGC</code> 禁用）；4）CMS 出现 <code>Concurrent Mode Failure</code> 或 G1 出现疏散失败（Evacuation Failure）；5）<strong>空间分配担保失败</strong>（JDK 6u24 之后规则：Minor GC 前若老年代最大连续可用空间既小于新生代所有对象总大小，又小于历次晋升老年代的平均大小，则直接触发 Full GC；或 Minor GC 后实际存活对象仍超过老年代剩余空间）。</p>
+<h3 id="6-如何排查线上-OOM？"><a href="#6-如何排查线上-OOM？" class="headerlink" title="6. 如何排查线上 OOM？"></a>6. 如何排查线上 OOM？</h3><p>1）先看异常类型（<code>Java heap space</code>、<code>Metaspace</code>、<code>Direct buffer memory</code> 等，注意 <code>StackOverflowError</code> 不是 OOM）并用 <code>jstat</code> 确认老年代是否持续回收不掉；2）利用 <code>-XX:+HeapDumpOnOutOfMemoryError</code> 或摘流量后 <code>jmap -dump</code> 获取 <code>.hprof</code> 堆快照；3）使用 Eclipse MAT 查看 Dominator Tree &#x2F; Leak Suspects 定位最大 Retained Heap 对象；4）追踪 Path to GC Roots（排除弱&#x2F;软引用）找到泄漏代码；5）配合 Arthas（<code>dashboard</code>&#x2F;<code>watch</code>&#x2F;<code>trace</code>）定位热点调用路径并修复验证。</p>
+<h3 id="7-什么是逃逸分析？HotSpot-真的实现了栈上分配吗？"><a href="#7-什么是逃逸分析？HotSpot-真的实现了栈上分配吗？" class="headerlink" title="7. 什么是逃逸分析？HotSpot 真的实现了栈上分配吗？"></a>7. 什么是逃逸分析？HotSpot 真的实现了栈上分配吗？</h3><p>逃逸分析是 C2 JIT 在编译期分析对象作用域是否逃逸出方法或线程的技术。主要优化包括<strong>标量替换</strong>与<strong>锁消除</strong>。需要注意的是，<strong>HotSpot JVM 并未独立实现完整对象的“栈上分配”</strong>，而是通过<strong>标量替换</strong>将未逃逸对象拆解为独立的基本类型局部变量，直接存储在栈帧局部变量表或 CPU 寄存器中，从而间接达到免堆分配、免 GC 的效果。</p>
+<h3 id="8-JDK-8-为什么要用元空间替代永久代？"><a href="#8-JDK-8-为什么要用元空间替代永久代？" class="headerlink" title="8. JDK 8 为什么要用元空间替代永久代？"></a>8. JDK 8 为什么要用元空间替代永久代？</h3><p>1）永久代独立于 <code>-Xmx</code> 堆且大小固定，动态生成类多时易 <code>PermGen space</code> OOM；2）字符串常量池与静态变量在 JDK 7 已迁至堆中；3）元空间使用本地内存，默认可动态扩展（生产应同时配 <code>-XX:MetaspaceSize</code> 和 <code>-XX:MaxMetaspaceSize</code>）；4）便于 HotSpot 与 JRockit 架构合并。</p>
+<hr>
+<p><strong>系列导航</strong>：📖 返回总纲：<a href="/2026/06/14/Java%E5%BC%80%E5%8F%91%E5%B7%A5%E7%A8%8B%E5%B8%88%E5%AD%A6%E4%B9%A0%E8%BF%9B%E9%98%B6%E5%A4%A7%E7%BA%B2/" title="Java 开发工程师 · 深入浅出学习进阶大纲">Java 进阶学习大纲</a> ｜ ⬅️ 上一篇：<a href="/2026/06/15/%E7%AC%AC%E4%B9%9D%E7%AB%A0%EF%BC%9A%E5%A4%9A%E7%BA%BF%E7%A8%8B%E4%B8%8E%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B/" title="深入浅出 Java 多线程与并发编程">深入浅出 Java 多线程与并发编程</a> ｜ ➡️ 下一篇：<a href="/2026/06/16/%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%EF%BC%9AMySQL%E6%95%B0%E6%8D%AE%E5%BA%93/" title="MySQL 数据库深度解析：索引、事务与锁机制">MySQL 数据库深度解析：索引、事务与锁机制</a></p>
 
     </div>
 
